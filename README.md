@@ -2,7 +2,7 @@
 
 **Software Engineering · AI Engineering · Data Engineering · Enterprise Integration · Application Security · Cloud Architecture**
 
-An open, AI-assisted engineering laboratory exploring practical software systems, architecture trade-offs, reproducible experiments and secure product development.
+An independent engineering laboratory exploring practical software systems, architecture trade-offs, reproducible experiments and secure product development.
 
 ## Projects
 
@@ -36,3 +36,9 @@ Projects use synthetic data and educational reference implementations. See indiv
 - [Product and system design playbook: 40 patterns](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/docs/product-system-design.md)
 
 Configuration and architecture examples; live Claude Code execution not verified.
+
+## Development and attribution
+
+These reference implementations and research materials were developed with AI assistance. Verification evidence and limitations are documented in the individual repositories; no claim of independent human authorship or production deployment is implied.
+
+[Rights notice](NOTICE.md) · [Security policy](SECURITY.md) · [Contribution policy](CONTRIBUTING.md)
