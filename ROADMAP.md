@@ -44,3 +44,7 @@ Read the [profile](https://github.com/shai-ar) for the capability map and existi
 - **Industry patterns:** [twenty implementation additions](INDUSTRY-CATALOG.md), distributed across five technical repositories with separate tested examples.
 
 These milestones provide evidence for specific reference capabilities; they do not automatically satisfy the broader acceptance criteria of the twelve original roadmap issues. Keep those issues open until individually verified.
+
+## Independent lesson: concurrent transactions
+
+[Lesson 001 — Concurrent transactions and idempotency](https://github.com/shai-ar/engineering-portfolio/blob/49bb31dc62ea2a9fb887d8b6fedcb01f667370b6/lessons/001-concurrent-transactions/README.md) adds four bounded race and rollback regression cases for roadmap issue #1. Implementation committed; CI verification pending at publication. The issue remains open until acceptance evidence is confirmed.
