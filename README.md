@@ -28,3 +28,11 @@ An open, AI-assisted engineering laboratory exploring practical software systems
 Distributed systems, streaming data, lakehouse architectures, agent teams, MCP, RAG, model serving, enterprise APIs, cloud infrastructure and security automation.
 
 Projects use synthetic data and educational reference implementations. See individual repositories for execution evidence, limitations and planned work.
+
+## AI-native product and system design
+
+- [Claude Code engineering constitution](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/CLAUDE.md)
+- [Specialist agents and reusable skills](https://github.com/shai-ar/ai-engineering-research-lab/tree/main/.claude)
+- [Product and system design playbook: 40 patterns](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/docs/product-system-design.md)
+
+Configuration and architecture examples; live Claude Code execution not verified.
