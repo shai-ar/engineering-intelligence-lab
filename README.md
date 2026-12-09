@@ -4,7 +4,9 @@
 
 **Software Engineering · AI Engineering · Data Engineering · Enterprise Integration · Application Security · Cloud Architecture**
 
-An independent engineering laboratory exploring practical software systems, architecture trade-offs, reproducible experiments and secure product development.
+An independent, technology-agnostic engineering laboratory spanning computational foundations, software design, systems architecture, data, integration, security and AI. Languages and tools are selected according to problem constraints, not treated as the organizing identity.
+
+**[Engineering curriculum: foundations to advanced systems](ENGINEERING-CURRICULUM.md)** — capability roadmap with cross-language implementation directions.
 
 **[Start here: runnable examples and technical reading paths](START-HERE.md)** · [Research roadmap](ROADMAP.md)
 
@@ -20,9 +22,9 @@ Five public GitHub Projects organize research, implementation and verified engin
 | Application Security & DevSecOps | [Project #6](https://github.com/users/shai-ar/projects/6) | [Engineering backlog](ROADMAP.md) |
 | AI & Agentic Engineering | [Project #7](https://github.com/users/shai-ar/projects/7) | [Engineering backlog](ROADMAP.md) |
 
-## Flagship engineering reference: distributed order-to-cash
+## Applied case study: distributed order-to-cash
 
-A runnable, synthetic **enterprise order-to-cash and revenue assurance platform** integrates [FastAPI HTTP endpoints](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/app.py), [PostgreSQL transactions and a transactional outbox](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/schema.sql), [RabbitMQ message relay and idempotent consumption](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/worker.py), and optional [local Ollama advisory inference](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/distributed-enterprise.md).
+One applied domain example, not the organizing theme of the portfolio or an implementation of proprietary Oracle Communications BRM or Portal software. A runnable, synthetic **enterprise order-to-cash and revenue assurance platform** integrates [FastAPI HTTP endpoints](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/app.py), [PostgreSQL transactions and a transactional outbox](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/schema.sql), [RabbitMQ message relay and idempotent consumption](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/worker.py), and optional [local Ollama advisory inference](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/distributed-enterprise.md).
 
 **Verified evidence:** [distributed integration including local model inference](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957390), [hardened TLS deployment and database restore](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957529), [regression](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957550), [security analysis](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957488) and [secret audit](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957611). A bounded CI smoke test recorded **40 concurrent-workload submissions with 8 clients, p95 97.2 ms and 100.4 submissions/s** in [its initial execution](https://github.com/shai-ar/engineering-portfolio/actions/runs/48288149597); these are neither sustained benchmarks nor production SLOs.
 
