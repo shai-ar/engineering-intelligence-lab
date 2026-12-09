@@ -1,0 +1,12 @@
+# Distributed order-to-cash
+
+One applied domain example, not the organizing theme of the portfolio or an implementation of proprietary Oracle Communications BRM or Portal software. A runnable, synthetic **enterprise order-to-cash and revenue assurance platform** integrates [FastAPI HTTP endpoints](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/app.py), [PostgreSQL transactions and a transactional outbox](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/schema.sql), [RabbitMQ message relay and idempotent consumption](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/worker.py), and optional [local Ollama advisory inference](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/distributed-enterprise.md).
+
+**Verified evidence:** [distributed integration including local model inference](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957390), [hardened TLS deployment and database restore](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957529), [regression](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957550), [security analysis](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957488) and [secret audit](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957611). A bounded CI smoke test recorded **40 concurrent-workload submissions with 8 clients, p95 97.2 ms and 100.4 submissions/s** in [its initial execution](https://github.com/shai-ar/engineering-portfolio/actions/runs/48288149597); these are neither sustained benchmarks nor production SLOs.
+
+[Architecture and limitations](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/distributed-enterprise.md) · [Self-hosted deployment](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/local-deployment.md) · [Operational controls](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/operational-controls.md) · [Release runbook](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/release-runbook.md).
+
+**Maturity:** verified containerized reference deployment in CI, **not an Internet-facing production service**. Static lab bearer authentication, database role wiring, OIDC, broker ACLs, monitoring, vulnerability scanning, long-duration testing and host acceptance remain further engineering gates. There is no claim of deployment to a personal machine or paid cloud.
+
+[Browse the twenty industry pattern implementations](../INDUSTRY-CATALOG.md).
+
