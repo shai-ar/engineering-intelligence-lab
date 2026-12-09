@@ -15,6 +15,27 @@ An independent engineering laboratory exploring practical software systems, arch
 | Data engineering | [Retrieval and tenant-scoped search](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/retrieval.py) |
 | Cloud and product engineering | [Usage billing, Azure and OCI design alternatives, resilience and delivery](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/product-engineering.md) |
 
+## Engineering progression and delivery roadmap
+
+The sequence below is a capability map, not a historical claim about repository creation or employer projects. Public experiments are dated by their actual commits and CI evidence.
+
+| Track | Implemented reference work | Next engineering milestone |
+|---|---|---|
+| 01 · Software foundations and architecture | [Algorithms, ledger, resilience](https://github.com/shai-ar/engineering-portfolio) | Concurrent transaction and recovery tests |
+| 02 · Enterprise integration and data | [Canonical contracts and API-led integration](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/enterprise-integration.md) | Schema evolution and replay-safe event pipeline |
+| 03 · Cloud, performance and reliability | [Product engineering and cloud alternatives](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/product-engineering.md) | Reproducible load and fault-injection experiments |
+| 04 · Application security and DevSecOps | [AppSec](https://github.com/shai-ar/appsec-engineering-lab) · [API security](https://github.com/shai-ar/api-security-engineering) · [DevSecOps](https://github.com/shai-ar/devsecops-platform) · [Vulnerability management](https://github.com/shai-ar/vulnerability-management) · [Secure travel](https://github.com/shai-ar/secure-travel-architecture) | Authenticated release evidence and security integration tests |
+| 05 · AI and agentic engineering | [Agent research](https://github.com/shai-ar/ai-engineering-research-lab) · [LLM security](https://github.com/shai-ar/llm-security-platform) | Tool hooks, session persistence, resumption, forking and scoped handoffs |
+
+### Delivery evidence
+
+- 2026-12-09: [Coordinator–subagent release assessment](https://github.com/shai-ar/ai-engineering-research-lab/commit/9ae2aaae8466694cc3fa4b99bf710c2e5cda4a62) — [regression](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48274038274), [security](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48274038303), [secret audit](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48274038329) passed.
+- [Scheduled regression workflow](https://github.com/shai-ar/ai-engineering-research-lab/actions/workflows/ci.yml) — ongoing verification; scheduled execution is distinct from new development.
+
+### Delivery governance
+
+Track work from research through specification, implementation, testing and maintainer review. Keep planned work distinct from verified experiments. Publish synthetic examples only; no employer systems, personal records or credentials. See [portfolio roadmap](ROADMAP.md) for board-ready workstreams.
+
 ## Engineering principles
 
 - Specification-driven development, explicit contracts and acceptance tests.
