@@ -1,6 +1,6 @@
 # Shai-ar | Engineering Intelligence Lab
 
-**Software Engineering · Distributed Systems · Cloud Architecture · AI Engineering**
+**Application Security · Secure Software Engineering · DevSecOps · API & AI Security**
 
 A personal, AI-assisted engineering laboratory focused on understanding systems from first principles and exploring their evolution into secure, scalable enterprise architectures.
 
@@ -22,3 +22,14 @@ Explore implementations, tests, architecture decisions and experiments.
 Correctness first • Secure by design • Measure before optimizing • Explicit failure modes • Reproducible experiments
 
 Projects are learning prototypes; completed capabilities and limitations are documented separately from future plans.
+
+## Application security spotlight
+
+- [Secure coding and object authorization](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/appsec.py)
+- [LLM tool authorization and consumption budgets](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/ai_security.py)
+- [Travel reservation threat model and remediation](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/appsec-threat-model.md)
+- [Security regression tests](https://github.com/shai-ar/engineering-portfolio/blob/main/tests/test_security.py)
+- [Enterprise API integration](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/enterprise-integration.md)
+- [CI history](https://github.com/shai-ar/engineering-portfolio/actions)
+
+Independent synthetic scenarios; no affiliation with travel platforms or access to their systems. AI-assisted learning artifacts, with explicit limitations and remediation records.
