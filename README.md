@@ -74,8 +74,8 @@ Projects use synthetic data and educational reference implementations. See indiv
 
 Configuration and architecture examples; live Claude Code execution not verified.
 
-## Development and attribution
+## Portfolio stewardship
 
-These reference implementations and research materials were developed with AI assistance. Verification evidence and limitations are documented in the individual repositories; no claim of independent human authorship or production deployment is implied.
+Engineering Intelligence Lab is the personal engineering portfolio of Shailesh Arora (@shai-ar), organized around independent technical research, architecture exploration and reproducible reference implementations. Research direction and publication are under the portfolio owner's stewardship. Development uses modern engineering tools, including AI-assisted workflows. Implementation evidence, design assumptions and limitations are documented in the corresponding repositories.
 
 [Rights notice](NOTICE.md) · [Security policy](SECURITY.md) · [Contribution policy](CONTRIBUTING.md)
