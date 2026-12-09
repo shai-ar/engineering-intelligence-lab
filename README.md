@@ -1,12 +1,16 @@
 # Engineering Intelligence Lab
 
+![Engineering Intelligence Lab — software architecture, AI systems, enterprise integration, data engineering, security and reliability](assets/lab-banner.svg)
+
 **Software Engineering · AI Engineering · Data Engineering · Enterprise Integration · Application Security · Cloud Architecture**
 
 An independent engineering laboratory exploring practical software systems, architecture trade-offs, reproducible experiments and secure product development.
 
+**[Start here: runnable examples and technical reading paths](START-HERE.md)** · [Research roadmap](ROADMAP.md)
+
 ## Engineering program boards
 
-Five public GitHub Projects organize research, implementation and verified engineering evidence. Board items may need to be added from GitHub's Projects interface; public issue links and board membership are separate.
+Five public GitHub Projects organize research, implementation and verified engineering evidence. The account owner has confirmed the initial twelve roadmap issues were added to the boards; membership has not been independently inspected.
 
 | Engineering program | Public board | Research and source |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Engineering program roadmap
 
-Planning baseline: 2026-12-09. The five native public projects listed here were created by the account owner. The linked backlog issues exist in their repositories, but addition to each native project board has not been verified. No historical completion dates are inferred.
+Planning baseline: 2026-12-09. The five native public projects listed here were created by the account owner. The linked backlog issues exist in their repositories, but the account owner has confirmed addition to the native project boards; independent inspection is unavailable. No historical completion dates are inferred.
 
 - [Enterprise Software & Architecture — Project #3](https://github.com/users/shai-ar/projects/3)
 - [Data Engineering & Enterprise Integration — Project #4](https://github.com/users/shai-ar/projects/4)
@@ -20,7 +20,7 @@ Suggested board fields: Status (Backlog, Ready, In progress, Review, Verified), 
 
 ## Active engineering backlog
 
-These issues were published on 2026-12-09 as planned work. Add them to the corresponding native project board; no board membership is implied by this index.
+These issues were published on 2026-12-09 as planned work. The account owner has confirmed adding these items to the corresponding boards. Status changes require actual implementation evidence.
 
 | Program | Work items |
 |---|---|
