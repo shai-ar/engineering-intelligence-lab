@@ -1,6 +1,12 @@
 # Engineering program roadmap
 
-Planning baseline: 2026-12-09. These are proposed workstreams for public GitHub Projects, not existing native boards. No historical completion dates are inferred.
+Planning baseline: 2026-12-09. The five native public projects listed here were created by the account owner. The linked backlog issues exist in their repositories, but addition to each native project board has not been verified. No historical completion dates are inferred.
+
+- [Enterprise Software & Architecture — Project #3](https://github.com/users/shai-ar/projects/3)
+- [Data Engineering & Enterprise Integration — Project #4](https://github.com/users/shai-ar/projects/4)
+- [Cloud, Performance & Reliability — Project #5](https://github.com/users/shai-ar/projects/5)
+- [Application Security & DevSecOps — Project #6](https://github.com/users/shai-ar/projects/6)
+- [AI & Agentic Engineering — Project #7](https://github.com/users/shai-ar/projects/7)
 
 | Board | Initial backlog | Acceptance evidence |
 |---|---|---|

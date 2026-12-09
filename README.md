@@ -4,7 +4,19 @@
 
 An independent engineering laboratory exploring practical software systems, architecture trade-offs, reproducible experiments and secure product development.
 
-## Projects
+## Engineering program boards
+
+Five public GitHub Projects organize research, implementation and verified engineering evidence. Board items may need to be added from GitHub's Projects interface; public issue links and board membership are separate.
+
+| Engineering program | Public board | Research and source |
+|---|---|---|
+| Enterprise Software & Architecture | [Project #3](https://github.com/users/shai-ar/projects/3) | [Engineering backlog](ROADMAP.md) |
+| Data Engineering & Enterprise Integration | [Project #4](https://github.com/users/shai-ar/projects/4) | [Engineering backlog](ROADMAP.md) |
+| Cloud, Performance & Reliability | [Project #5](https://github.com/users/shai-ar/projects/5) | [Engineering backlog](ROADMAP.md) |
+| Application Security & DevSecOps | [Project #6](https://github.com/users/shai-ar/projects/6) | [Engineering backlog](ROADMAP.md) |
+| AI & Agentic Engineering | [Project #7](https://github.com/users/shai-ar/projects/7) | [Engineering backlog](ROADMAP.md) |
+
+## Repositories and technical resources
 
 | Area | Technical resources |
 |---|---|
