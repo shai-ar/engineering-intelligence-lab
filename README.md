@@ -1,16 +1,24 @@
-## Hi there 👋
+# Shai-ar | Engineering Intelligence Lab
 
-<!--
-**shai-ar/shai-ar** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Software Engineering · Distributed Systems · Cloud Architecture · AI Engineering**
 
-Here are some ideas to get you started:
+A personal, AI-assisted engineering laboratory focused on understanding systems from first principles and exploring their evolution into secure, scalable enterprise architectures.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## [Engineering portfolio](https://github.com/shai-ar/engineering-portfolio)
+
+Explore implementations, tests, architecture decisions and experiments.
+
+| Domain | Focus |
+|---|---|
+| Algorithms | Graphs, dynamic programming, advanced data structures |
+| Systems | Storage, concurrency, networking, distributed coordination |
+| Enterprise | Domain-driven design, event-driven services, transactional integrity |
+| Cloud & SRE | Infrastructure as code, observability, resilience |
+| Data & ML | Streaming, feature engineering, model evaluation |
+| Generative AI | Retrieval, agents, MCP, model internals |
+
+## Engineering principles
+
+Correctness first • Secure by design • Measure before optimizing • Explicit failure modes • Reproducible experiments
+
+Projects are learning prototypes; completed capabilities and limitations are documented separately from future plans.
