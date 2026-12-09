@@ -1,0 +1,3 @@
+# Rights and attribution
+
+Maintained by Shailesh Arora (https://github.com/shai-ar). Rights in original copyrightable contributions are reserved to the extent held by the maintainer. No additional general reuse license is granted. Existing licenses, third-party rights, GitHub Terms of Service (including public viewing and forking), and applicable legal exceptions remain unaffected. AI-assisted research; no claim of exclusive ownership of generated material or general engineering ideas. Do not falsely claim authorship, endorsement or affiliation. Request additional permissions through the official profile. Materials are educational and provided as-is to the extent permitted by law.
