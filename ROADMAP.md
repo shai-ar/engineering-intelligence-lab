@@ -32,6 +32,15 @@ These issues were published on 2026-12-09 as planned work. The account owner has
 
 ## Cross-program reference architecture
 
-A synthetic order-to-cash system provides a common scenario: canonical events enter through a scoped API, transaction processing preserves invariants, reliability experiments measure recovery, security gates evaluate release evidence, and bounded agents investigate anomalies without autonomous mutations. This is a proposed integration direction, not an already deployed system.
+The synthetic order-to-cash system now has a [runnable distributed reference implementation](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/distributed-enterprise.md) with scoped HTTP endpoints, PostgreSQL transactional outbox, RabbitMQ message delivery, idempotent worker projections, local model-assisted read-only investigations, a TLS self-hosted overlay and automated backup/restore verification. [Latest five workflows passed](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957390), including separate [hardened deployment CI](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957529). The running service has not been deployed to a personal or production host. OIDC, separation of runtime database identities, broker ACLs, observability and sustained load remain open.
 
 Read the [profile](https://github.com/shai-ar) for the capability map and existing implementation evidence. Review issue acceptance criteria before implementation; update status only from actual evidence.
+
+## Verified cross-program implementation milestones
+
+- **Integrated application:** [single-process transactional workflow](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/enterprise-reference.md), then [PostgreSQL/RabbitMQ distributed deployment](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/distributed-enterprise.md).
+- **AI:** [live local Ollama integration check](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957390), advisory only with no autonomous mutation.
+- **Security and operations:** [self-hosted TLS and restore checks](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957529) and [role/recovery templates](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/operational-controls.md). Role templates are not wired into runtime identities.
+- **Industry patterns:** [twenty implementation additions](INDUSTRY-CATALOG.md), distributed across five technical repositories with separate tested examples.
+
+These milestones provide evidence for specific reference capabilities; they do not automatically satisfy the broader acceptance criteria of the twelve original roadmap issues. Keep those issues open until individually verified.
