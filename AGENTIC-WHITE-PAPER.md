@@ -58,6 +58,12 @@ Partial E6 passed its five composed-control assertions (successful job and harne
 
 Raw results: [three-file CI artifact](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49207449913/artifacts/16714589397), ZIP SHA-256 73a00de89fdee12e510ecfad69bae6a890ea2d7c78267378a3910ba95a47ca32 as reported by upload logs. Artifact contents have not been independently downloaded or inspected; permanent archival remains required. Reproduction workflow: [.github/workflows/agentic-experiments.yml](.github/workflows/agentic-experiments.yml). Protocol: [AGENTIC-EXPERIMENT-PROTOCOL.md](AGENTIC-EXPERIMENT-PROTOCOL.md).
 
+### Expanded recovery evaluation (14 December 2026)
+
+At head `69f99338eb8c4460dd15863b72c828894762a7a9`, [experimental job 151495734244](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49243565083/job/151495734244) completed successfully under Python 3.14.4, including the failure-invariant and process-termination harnesses. The original 82 matched fixtures again produced 76 negative-control violations and zero intervention violations. These additional harnesses are not included in that denominator. The process-termination experiment exercises explicit recovery between a persisted checkpoint and approval consumption; it does not demonstrate automatic reconciliation or distributed exactly-once execution. The initial E3/E4 fixtures above remain distinct from these extensions.
+
+[Expanded raw archive](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49243565083/artifacts/16730806059), upload-reported SHA-256 `dbef4422207a7bc6b6a0173dc40802ecd2734b3c2064e3d4a119453424992285`. [Secret audit](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49243565126) passed. Archive contents have not been independently inspected. Reproduce with the pinned composition in the workflow above and run `python experiments/agentic_crash_recovery.py` and `python experiments/agentic_failure_invariants.py`. E5 and full scenario acceptance remain outstanding.
+
 ## Evaluation plan
 Use the [six-scenario evidence matrix](AGENTIC-RESEARCH-EVIDENCE.md) to record integrated happy paths, unauthorized actions, malformed inputs, timeout, retry, partial failure, redaction and human override. Pin code and dependencies; record environment and exact commands. Report failures as well as successes. Compare alternatives including in-memory state, transactional snapshots and event sourcing; evaluate distributed consistency separately.
 
