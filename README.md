@@ -22,6 +22,8 @@ Five public GitHub Projects organize research, implementation and verified engin
 | Application Security & DevSecOps | [Project #6](https://github.com/users/shai-ar/projects/6) | [Engineering backlog](ROADMAP.md) |
 | AI & Agentic Engineering | [Project #7](https://github.com/users/shai-ar/projects/7) | [Engineering backlog](ROADMAP.md) |
 
+[Trustworthy agentic systems: scenario evidence and reproduction matrix](AGENTIC-RESEARCH-EVIDENCE.md) — component results, integration gaps and research limitations.
+
 ## Engineering library
 
 - [01 · Computational foundations](01-computational-foundations/README.md)
