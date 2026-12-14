@@ -17,7 +17,8 @@ jobs:
       - name: Fetch pinned public research implementations
         run: |
           git clone --no-checkout https://github.com/shai-ar/ai-engineering-research-lab.git /tmp/ai-lab
-          git -C /tmp/ai-lab checkout 81602f302da40651740811a7145ffd9086be1225
+          # PR #11: latest verified head; both implementation blobs unchanged.
+          git -C /tmp/ai-lab checkout edaa28e9a8d92ca9bbc5471ea8484e2f4649ecbd
           mkdir -p /tmp/composed/ai_lab results
           cp /tmp/ai-lab/ai_lab/{precall_authorization,output_normalization}.py /tmp/composed/ai_lab/
           git -C /tmp/ai-lab checkout 4575eface8e75e7145f1a653bec80fea4e2a6a50
