@@ -108,3 +108,7 @@ Engineering Intelligence Lab is the personal engineering portfolio of Shailesh A
 ### Cross-stage recovery evidence (14 December 2026)
 
 The [experimental workflow](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49233658243) and [secret audit](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49233658224) passed at review head `7f385cda2c52678d51528eacb930670da024f0a0`. The workflow includes the process-termination recovery experiment. This is synthetic recovery evidence, not distributed atomicity or production deployment. Review raw results before making per-case quantitative claims. Delegation and complete enterprise scenario acceptance remain outstanding.
+
+### Approval recovery security regression
+
+The [experimental CI run 49273815890](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49273815890) completed successfully at revision `0a850265589b08b54f251704686ee3e2193de9b1`, including the approval-expiry recovery harness. This covers valid approval, expiry boundary, tenant mismatch and changed artifact in a synthetic clock environment; it does not establish production clock integrity or distributed atomicity. Reproduce using the pinned environment in the experimental workflow: `python experiments/agentic_approval_expiry_recovery.py`. Raw artifact contents require separate inspection.
