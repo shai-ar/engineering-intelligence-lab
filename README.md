@@ -68,6 +68,8 @@ The sequence below is a capability map, not a historical claim about repository 
 
 ### Delivery evidence
 
+- 2026-12-14: [Controlled agentic experiments](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49211291466) — 82 matched synthetic fixtures, 76 negative-control violations and zero protected violations; partial integration and failure-invariant harnesses completed successfully. [Raw CI artifact](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49211291466/artifacts/16716543992) · [Manuscript](AGENTIC-WHITE-PAPER.md). Delegation and full enterprise integration remain pending; no production guarantee.
+
 - 2026-12-09: [Coordinator–subagent release assessment](https://github.com/shai-ar/ai-engineering-research-lab/commit/9ae2aaae8466694cc3fa4b99bf710c2e5cda4a62) — [regression](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48274038274), [security](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48274038303), [secret audit](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48274038329) passed.
 - [Scheduled regression workflow](https://github.com/shai-ar/ai-engineering-research-lab/actions/workflows/ci.yml) — ongoing verification; scheduled execution is distinct from new development.
 
