@@ -45,6 +45,19 @@ Session lineage: [revision 4575efa](https://github.com/shai-ar/ai-engineering-re
 
 These counts describe distinct revisions and must not be added. Suite durations are not latency or throughput benchmarks. Passing tests demonstrate only exercised contracts.
 
+## Controlled comparative experiments
+
+GitHub Actions run [49207449913](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49207449913), [job 151379057184](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49207449913/job/151379057184), executed on Python 3.14.4 using PR merge revision aacd7e2ed8c66fe9cef781f05884b1b5d863200b (head 7016c0a84eea864983785279003aab177fe79cfc). Authorization and normalization were sourced from 81602f302da40651740811a7145ffd9086be1225; session and approval from 4575eface8e75e7145f1a653bec80fea4e2a6a50.
+
+| Group | Matched fixtures | Baseline violations | Intervention violations |
+|---|---:|---:|---:|
+| E1/E2 | 72 | 67 | 0 |
+| E3/E4 | 10 | 9 | 0 |
+
+Partial E6 passed its five composed-control assertions (successful job and harness exit status). It has no matched baseline and is not included in the 82 matched fixtures. E5 remains unexecuted. E3 simulates volatile state loss and reopens a store, not process termination; E4 is sequential replay, not concurrency. Separate stores do not prove cross-stage atomicity. The baselines are deliberately unprotected negative controls. No population inference or production safety claim is warranted.
+
+Raw results: [three-file CI artifact](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49207449913/artifacts/16714589397), ZIP SHA-256 73a00de89fdee12e510ecfad69bae6a890ea2d7c78267378a3910ba95a47ca32 as reported by upload logs. Artifact contents have not been independently downloaded or inspected; permanent archival remains required. Reproduction workflow: [.github/workflows/agentic-experiments.yml](.github/workflows/agentic-experiments.yml). Protocol: [AGENTIC-EXPERIMENT-PROTOCOL.md](AGENTIC-EXPERIMENT-PROTOCOL.md).
+
 ## Evaluation plan
 Use the [six-scenario evidence matrix](AGENTIC-RESEARCH-EVIDENCE.md) to record integrated happy paths, unauthorized actions, malformed inputs, timeout, retry, partial failure, redaction and human override. Pin code and dependencies; record environment and exact commands. Report failures as well as successes. Compare alternatives including in-memory state, transactional snapshots and event sourcing; evaluate distributed consistency separately.
 
