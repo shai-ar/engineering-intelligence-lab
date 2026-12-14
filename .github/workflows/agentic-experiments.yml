@@ -1,0 +1,46 @@
+name: Agentic research experiments
+on:
+  pull_request:
+    paths:
+      - 'experiments/**'
+      - '.github/workflows/agentic-experiments.yml'
+permissions:
+  contents: read
+jobs:
+  experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned public research implementations
+        run: |
+          git clone --no-checkout https://github.com/shai-ar/ai-engineering-research-lab.git /tmp/ai-lab
+          git -C /tmp/ai-lab checkout 81602f302da40651740811a7145ffd9086be1225
+          mkdir -p /tmp/composed/ai_lab results
+          cp /tmp/ai-lab/ai_lab/{precall_authorization,output_normalization}.py /tmp/composed/ai_lab/
+          git -C /tmp/ai-lab checkout 4575eface8e75e7145f1a653bec80fea4e2a6a50
+          cp /tmp/ai-lab/ai_lab/{session_lineage,context_approval}.py /tmp/composed/ai_lab/
+          python --version
+          sha256sum /tmp/composed/ai_lab/*.py
+      - name: Execute matched experiments
+        env:
+          PYTHONPATH: /tmp/composed
+        run: |
+          python experiments/agentic_e1_e2.py > results/e1-e2.json
+          python experiments/agentic_e3_e4.py > results/e3-e4.json
+          python experiments/agentic_e6_partial.py > results/e6-partial.json
+          python - <<'PY'
+          import json
+          for name in ('e1-e2','e3-e4'):
+              rows=json.load(open('results/'+name+'.json'))['rows']
+              failures=[r for r in rows if r['intervention'] != r['expected']]
+              print(name, 'fixtures',len(rows),'baseline violations',sum(r['baseline'] != r['expected'] for r in rows),'intervention violations',len(failures))
+              assert not failures, failures
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agentic-experiment-results
+          path: results/
