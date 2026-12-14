@@ -24,6 +24,8 @@ Five public GitHub Projects organize research, implementation and verified engin
 
 [Trustworthy agentic systems: scenario evidence and reproduction matrix](AGENTIC-RESEARCH-EVIDENCE.md) — component results, integration gaps and research limitations.
 
+[Research manuscript: Engineering Trustworthy Enterprise Agentic AI Systems](AGENTIC-WHITE-PAPER.md) — draft architecture, methodology and observed findings.
+
 ## Engineering library
 
 - [01 · Computational foundations](01-computational-foundations/README.md)
