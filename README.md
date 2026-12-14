@@ -104,3 +104,7 @@ Configuration and architecture examples; live Claude Code execution not verified
 Engineering Intelligence Lab is the personal engineering portfolio of Shailesh Arora (@shai-ar), organized around independent technical research, architecture exploration and reproducible reference implementations. Research direction and publication are under the portfolio owner's stewardship. Development uses modern engineering tools, including AI-assisted workflows. Implementation evidence, design assumptions and limitations are documented in the corresponding repositories.
 
 [Rights notice](NOTICE.md) · [Security policy](SECURITY.md) · [Contribution policy](CONTRIBUTING.md)
+
+### Cross-stage recovery evidence (14 December 2026)
+
+The [experimental workflow](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49233658243) and [secret audit](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49233658224) passed at review head `7f385cda2c52678d51528eacb930670da024f0a0`. The workflow includes the process-termination recovery experiment. This is synthetic recovery evidence, not distributed atomicity or production deployment. Review raw results before making per-case quantitative claims. Delegation and complete enterprise scenario acceptance remain outstanding.
