@@ -31,6 +31,7 @@ jobs:
           python experiments/agentic_e1_e2.py > results/e1-e2.json
           python experiments/agentic_e3_e4.py > results/e3-e4.json
           python experiments/agentic_e6_partial.py > results/e6-partial.json
+          python experiments/agentic_crash_recovery.py > results/crash-recovery.json
           python experiments/agentic_failure_invariants.py > results/failure-invariants.json
           python - <<'PY'
           import json
