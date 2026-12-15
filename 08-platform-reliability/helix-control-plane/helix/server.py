@@ -12,6 +12,10 @@ METRICS = Counter()
 LOCK = threading.Lock()
 FAULTS = {"reject": False, "delay_ms": 0}
 STORE = None
+BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, float("inf"))
+DURATION_BUCKETS = Counter()
+DURATION_SUM = Counter()
+DURATION_COUNT = Counter()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -41,9 +45,19 @@ class Handler(BaseHTTPRequestHandler):
             elif path == "/metrics":
                 with LOCK:
                     counts = dict(METRICS)
+                    duration_buckets = dict(DURATION_BUCKETS)
+                    duration_sums = dict(DURATION_SUM)
+                    duration_counts = dict(DURATION_COUNT)
                 lines = ["# HELP helix_http_requests_total Completed HTTP requests", "# TYPE helix_http_requests_total counter"]
                 for (route, status), count in sorted(counts.items()):
                     lines.append(f'helix_http_requests_total{{route="{route}",status="{status}"}} {count}')
+                lines.extend(("# HELP helix_http_request_duration_seconds Observed HTTP request duration", "# TYPE helix_http_request_duration_seconds histogram"))
+                for route in sorted(duration_counts):
+                    for upper in BUCKETS:
+                        label = "+Inf" if upper == float("inf") else str(upper)
+                        lines.append(f'helix_http_request_duration_seconds_bucket{{route="{route}",le="{label}"}} {duration_buckets.get((route, upper), 0)}')
+                    lines.append(f'helix_http_request_duration_seconds_sum{{route="{route}"}} {duration_sums.get(route, 0.0)}')
+                    lines.append(f'helix_http_request_duration_seconds_count{{route="{route}"}} {duration_counts[route]}')
                 self.send(200, ("\n".join(lines) + "\n").encode(), "text/plain; version=0.0.4")
             elif path == "/inventory/room-101":
                 self.send(200, {"item_id": "room-101", "available": STORE.remaining("room-101")})
@@ -112,6 +126,11 @@ class Handler(BaseHTTPRequestHandler):
         status = str(getattr(self, "_last_status", "unknown"))
         with LOCK:
             METRICS[(route, status)] += 1
+            DURATION_SUM[route] += duration
+            DURATION_COUNT[route] += 1
+            for bound in BUCKETS:
+                if duration <= bound:
+                    DURATION_BUCKETS[(route, bound)] += 1
 
     def send_response(self, code, message=None):
         self._last_status = code

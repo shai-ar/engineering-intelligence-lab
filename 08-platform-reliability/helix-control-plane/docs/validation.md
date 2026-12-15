@@ -22,3 +22,18 @@ Use `python scripts/load.py --requests 200 --workers 10` on a disposable environ
 6. Disaster-recovery restore test with timed RTO/RPO.
 
 Stages 2–6 are **future acceptance controls** unless separately evidenced. Do not label the local container as multi-region or enterprise-ready.
+
+## Local orchestration reproducibility
+
+For a local kind cluster, build and load the repository image before applying the Kustomize overlay:
+
+```bash
+kind create cluster --name helix
+docker build -t helix-reliability:local .
+kind load docker-image helix-reliability:local --name helix
+kubectl apply -k deploy
+kubectl rollout status deployment/helix-lab
+kubectl port-forward service/helix-lab 8080:8080
+```
+
+The application uses `emptyDir` inside the pod. A pod replacement erases reservations, so this is strictly an ephemeral deployment exercise. Replace storage with a regional transaction service and add workload identity before considering production deployment.

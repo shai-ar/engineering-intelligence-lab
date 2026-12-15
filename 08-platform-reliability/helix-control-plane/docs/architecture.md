@@ -36,3 +36,7 @@ The HTTP layer has an explicit body-size limit, conservative request validation 
 ## Security review
 
 Do not enable test fault routes in externally reachable environments. The localhost check is a defense-in-depth restriction, not a complete authentication mechanism. Avoid exposing Prometheus directly, protect management endpoints, rotate credentials, sign container images, pin runtime dependencies by digest in production, run vulnerability scans, enforce network policies and restore encrypted backups regularly.
+
+## Concurrency planning
+
+`helix.capacity` uses an iterative Erlang-B recurrence to derive Erlang-C queue-wait probability without large factorials. It then searches for the smallest worker count meeting a queueing deadline target. Inputs are arrival rate, observed per-worker service rate, queue deadline and objective percentile. The model assumes stationary Poisson arrivals, independent exponential service times and homogeneous workers. Real workloads typically violate those assumptions; treat the result as a starting hypothesis for ramp testing, not an autoscaling policy.

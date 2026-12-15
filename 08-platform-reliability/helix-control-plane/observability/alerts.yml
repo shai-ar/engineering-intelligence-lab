@@ -13,3 +13,9 @@ groups:
         labels: {severity: ticket}
         annotations:
           summary: "Reservation 5xx fraction exceeds 2% over five minutes"
+      - alert: HelixHighTailLatency
+        expr: histogram_quantile(0.99, sum by (le)(rate(helix_http_request_duration_seconds_bucket{route="/reservations"}[5m]))) > 0.25
+        for: 5m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Reservation p99 exceeds 250ms"

@@ -29,3 +29,9 @@ Verify fencing and that the previous writer can no longer accept writes. Promote
 ## Alert design
 
 Page on actionable user-impacting symptoms and missing endpoints, not each pod restart. Route degradation tickets separately. For production, add 1h/5m and 6h/30m multiwindow burn-rate alerts using request counters and enough sustained traffic; tune after observing alert noise and actual customer impact.
+
+## Local observability loop
+
+The compose stack collects request status counters and bounded-cardinality duration histograms every 15 seconds. The Grafana dashboard displays throughput, 5xx fraction, p99 latency and target health. Prometheus evaluates availability, elevated error ratio and tail-latency rules. Alertmanager runs with a no-op receiver for development; wire a secured receiver and escalation routing before any on-call use.
+
+The live release policy queries eligible 2xx/5xx operations from Prometheus over a configured rolling window. It fails closed for absent or invalid data; business inventory conflicts are intentionally excluded. Prometheus data retention must cover the selected window, or shorten the window for lab exercises while retaining an explicit production policy.

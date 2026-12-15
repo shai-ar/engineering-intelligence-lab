@@ -12,11 +12,12 @@ HELIX demonstrates how an engineering organization can make service reliability 
 |---|---|---|
 | Duplicate reservations during retries | Idempotency key and atomic inventory decrement | `tests/test_reservations.py` |
 | Overselling under contention | Conditional SQL update in one transaction | Concurrent request regression |
-| Failure without detection | Prometheus metrics, probes, SLO alert rules | `/metrics`, `observability/alerts.yml` |
-| Changes degrading reliability | Deterministic error-budget release gate | `helix/release_gate.py` and tests |
+| Failure without detection | Prometheus metrics, Grafana dashboard, Alertmanager rules, probes | `/metrics`, `observability/` |
+| Changes degrading reliability | Live Prometheus-backed and deterministic release gates | `helix/live_gate.py`, `helix/release_gate.py` |
 | Faults escaping preproduction | Chaos and burst load exercises | `scripts/exercise.py`, `scripts/load.py` |
 | Unreviewable operational choices | Decision records, runbooks and ownership boundaries | `docs/` |
 | Environment drift | Container and Kubernetes declarations | `Dockerfile`, `deploy/` |
+| Unjustified scaling guesses | Erlang-C tail-wait capacity model | `helix/capacity.py` and tests |
 
 ## Architecture
 
@@ -47,9 +48,8 @@ curl -s -X POST http://127.0.0.1:8080/reservations \
   -H 'Content-Type: application/json' -H 'Idempotency-Key: demo-001' \
   -d '{"customer_id":"customer-1","item_id":"room-101"}'
 curl -s http://127.0.0.1:8080/metrics
- # For a separate, disposable fault drill, stop the first server, then start:
-HELIX_TEST_MODE=1 HELIX_DB=/tmp/helix-fault.sqlite3 python -m helix.server
-# from another terminal:
+HELIX_TEST_MODE=1 python -m helix.server # use this mode only on loopback for the fault drill
+# in another terminal
 python scripts/exercise.py
 python scripts/load.py --requests 200 --workers 10
 ```
@@ -60,10 +60,10 @@ Use a disposable local database for exercises: `HELIX_DB=/tmp/helix-demo.sqlite3
 
 ```bash
 docker compose up --build
-kubectl apply -f deploy/kubernetes.yaml
+kubectl apply -k deploy
 ```
 
-The Kubernetes manifest is a **single-replica laboratory configuration** with ephemeral storage. It is not a multi-replica database architecture; scaling the API requires changing the persistence layer first. The compose overlay adds Prometheus for a local metrics loop.
+The Kubernetes manifest is a **single-replica laboratory configuration** with ephemeral storage. It is not a multi-replica database architecture; scaling the API requires changing the persistence layer first. The compose stack includes Prometheus, Grafana and Alertmanager with a local-only notification sink. The Grafana demo permits anonymous read-only access **on loopback only**. Never reuse that authentication setting in public deployments.
 
 ## Release control
 
@@ -75,12 +75,27 @@ python -m helix.release_gate --slo 99.9 --window-minutes 43200 --bad-minutes 10 
 
 A release is blocked if the observed plus projected bad minutes exceeds the SLO window budget. This is a deliberately conservative illustrative gate, not a substitute for multiwindow burn-rate alerts or human incident command.
 
+When Prometheus has sufficient request history, use the live request-based gate instead:
+
+```bash
+python -m helix.live_gate --prometheus-url http://127.0.0.1:9090 --slo 99.9 --window 30d --projected-bad 3
+python -m helix.capacity --arrival-rps 600 --service-rps 35 --deadline-ms 100 --target 0.99
+```
+
+The live gate exits nonzero when the budget is exhausted **or telemetry is missing**, making it suitable as a release workflow guard once connected to target-environment metrics. The queueing model assumes Poisson arrivals and exponential service times; validate against workload traces and measured saturation before using it for provisioning decisions. View the local dashboard at `http://127.0.0.1:3000` (Prometheus at `:9090`, Alertmanager at `:9093`).
+
+## Deployment automation and controls
+
+GitHub Actions runs transaction tests, regression policy checks, isolated HTTP fault recovery and bounded load exercises on each push and pull request. Build/run the local stack with `docker compose up --build`; the Kubernetes manifest is a lab-only single-writer configuration. Root-level CI workflows are installed under `.github/workflows` in the host portfolio repository.
+
 ## Engineering review
 
 - [System boundaries, failure modes, and multi-region progression](docs/architecture.md)
 - [SLOs, alert philosophy, operational runbooks](docs/operations.md)
 - [Capacity methodology, chaos, release safety](docs/validation.md)
 - [Engineering decisions](docs/decisions.md)
+- [Onboarding and mentorship](docs/onboarding.md) · [Reliability interview exercise](docs/interview-exercise.md)
+- [Security and deployment boundaries](docs/security.md)
 - [Rights, third-party notices and public contribution policy](NOTICE.md)
 
 ## Operational safety and ownership
