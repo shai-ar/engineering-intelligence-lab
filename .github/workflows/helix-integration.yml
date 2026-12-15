@@ -1,0 +1,33 @@
+name: HELIX fault and HTTP integration
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 08-platform-reliability/helix-control-plane
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Launch isolated instance
+        run: |
+          HELIX_DB="$RUNNER_TEMP/helix-test.sqlite3" HELIX_TEST_MODE=1 python -m helix.server > "$RUNNER_TEMP/helix.log" 2>&1 &
+          for attempt in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:8080/readyz; then exit 0; fi
+            sleep 0.25
+          done
+          cat "$RUNNER_TEMP/helix.log"
+          exit 1
+      - name: Fault injection and recovery
+        run: python scripts/exercise.py
+      - name: Bounded burst
+        run: python scripts/load.py --requests 50 --workers 5
+      - name: Read metrics
+        run: curl -fsS http://127.0.0.1:8080/metrics | grep helix_http_requests_total

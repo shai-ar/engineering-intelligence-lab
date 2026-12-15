@@ -1,0 +1,33 @@
+name: HELIX correctness and release policy
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 08-platform-reliability/helix-control-plane
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile
+        run: python -m compileall -q helix tests scripts
+      - name: Transaction and release regression
+        run: python -m unittest discover -s tests -v
+      - name: Verify blocked release policy
+        run: |
+          set +e
+          python -m helix.release_gate --slo 99.9 --window-minutes 43200 --bad-minutes 30 --release-cost-minutes 20
+          code=$?
+          test "$code" -eq 2
+      - name: Verify admissible release
+        run: python -m helix.release_gate --slo 99.9 --window-minutes 43200 --bad-minutes 2 --release-cost-minutes 10

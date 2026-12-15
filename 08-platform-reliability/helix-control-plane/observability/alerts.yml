@@ -1,0 +1,15 @@
+groups:
+  - name: helix-availability
+    rules:
+      - alert: HelixTargetMissing
+        expr: up{job="helix"} == 0
+        for: 2m
+        labels: {severity: page}
+        annotations:
+          summary: "HELIX metrics endpoint unreachable"
+      - alert: HelixElevatedServerErrors
+        expr: sum(rate(helix_http_requests_total{route="/reservations",status=~"5.."}[5m])) / clamp_min(sum(rate(helix_http_requests_total{route="/reservations"}[5m])), 0.001) > 0.02
+        for: 5m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Reservation 5xx fraction exceeds 2% over five minutes"

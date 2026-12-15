@@ -10,6 +10,10 @@ An independent, technology-agnostic engineering laboratory spanning computationa
 
 **[Start here: runnable examples and technical reading paths](START-HERE.md)** · [Research roadmap](ROADMAP.md)
 
+## Featured reliability engineering work
+
+**[HELIX | Reliability Control Plane](08-platform-reliability/helix-control-plane/README.md)** — an independently maintained executable study of correct booking transactions, idempotency, concurrent contention, fault recovery, observability and SLO-governed changes. [Inspect tests](08-platform-reliability/helix-control-plane/tests/test_reservations.py) · [Architecture decisions](08-platform-reliability/helix-control-plane/docs/decisions.md) · [GitHub Actions](.github/workflows/helix-ci.yml).
+
 ## Engineering program boards
 
 Five public GitHub Projects organize research, implementation and verified engineering evidence. The account owner has confirmed the initial twelve roadmap issues were added to the boards; membership has not been independently inspected.
