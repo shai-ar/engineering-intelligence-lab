@@ -30,5 +30,7 @@ jobs:
       - name: Bounded burst
         run: python scripts/load.py --requests 50 --workers 5
       - name: Read metrics
-        run: curl -fsS http://127.0.0.1:8080/metrics | grep helix_http_requests_total
-          curl -fsS http://127.0.0.1:8080/metrics | grep helix_http_request_duration_seconds_bucket
+        run: |
+          curl -fsS http://127.0.0.1:8080/metrics > "$RUNNER_TEMP/metrics.txt"
+          grep -Fq 'helix_http_requests_total' "$RUNNER_TEMP/metrics.txt"
+          grep -Fq 'helix_http_request_duration_seconds_bucket' "$RUNNER_TEMP/metrics.txt"
