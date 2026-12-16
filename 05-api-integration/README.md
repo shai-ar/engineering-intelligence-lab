@@ -1,8 +1,10 @@
-# API and integration
+# M05 · API and integration
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **14 required exercises** · Workshop IDs 062–066, 082–086, 158–161
+
+Run the full module with `python -m lessons.workshop M05` from the Engineering Portfolio root.
 
 ## Can two event versions describe the same payment?
 

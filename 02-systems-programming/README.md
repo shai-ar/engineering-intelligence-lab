@@ -1,8 +1,10 @@
-# Systems programming
+# M02 · Systems programming
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **10 required exercises** · Workshop IDs 057–061, 097–101
+
+Run the full module with `python -m lessons.workshop M02` from the Engineering Portfolio root.
 
 ## What happens when a message arrives in fragments?
 

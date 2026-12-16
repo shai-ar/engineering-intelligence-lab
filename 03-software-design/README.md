@@ -1,8 +1,10 @@
-# Software design
+# M03 · Software design
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **12 required exercises** · Workshop IDs 142–146, 151–157
+
+Run the full module with `python -m lessons.workshop M03` from the Engineering Portfolio root.
 
 ## How can checkout pricing change without rewriting checkout?
 

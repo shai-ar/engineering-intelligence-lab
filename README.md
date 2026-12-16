@@ -1,13 +1,13 @@
 ![Engineering Intelligence Lab](assets/lab-banner.svg)
 
-# Shailesh Arora · Engineering portfolio
+# Engineering Intelligence Lab · Shailesh Arora
 
 [![HELIX correctness](https://github.com/shai-ar/engineering-intelligence-lab/actions/workflows/helix-ci.yml/badge.svg?branch=main)](https://github.com/shai-ar/engineering-intelligence-lab/actions/workflows/helix-ci.yml)
 [![HELIX integration](https://github.com/shai-ar/engineering-intelligence-lab/actions/workflows/helix-integration.yml/badge.svg?branch=main)](https://github.com/shai-ar/engineering-intelligence-lab/actions/workflows/helix-integration.yml)
 
 Explore how software behaves under pressure. The projects below test whether a reservation system can prevent overselling, an order can survive a worker crash, and a release can stay within its reliability budget.
 
-**[Start here](START-HERE.md)** · [Subject library](LIBRARY.md) · [Workshop catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Case studies](case-studies/README.md) · [Evidence index](docs/portfolio-evidence.md)
+**[Start here](START-HERE.md)** · [Module library](LIBRARY.md) · [Workshop catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Case studies](case-studies/README.md) · [Evidence index](docs/portfolio-evidence.md)
 
 ## Featured projects
 
@@ -29,16 +29,16 @@ python -m helix.release_gate --slo 99.9 --window-minutes 43200 --bad-minutes 10 
 
 A 99.9% availability target allows **43.2 minutes** of downtime over 30 days. Subtract 10 minutes already used and 15 minutes projected for the release. The gate permits the change with **18.2 minutes remaining**. Change the projected cost to 35 minutes to see the gate block it.
 
-## Twelve subjects, one workshop
+## Twelve modules, one workshop
 
-The companion [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio) hosts **150 required exercises and 31 electives**. Each subject guide below links to a runnable example, its expected result and the source.
+The companion [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio) hosts **150 required exercises and 31 electives**. Each module guide below links to a runnable example, its expected result and the source.
 
 | Foundations | Building services | Design and evaluation |
 |---|---|---|
-| [01 · Computational foundations](01-computational-foundations/README.md) | [05 · API and integration](05-api-integration/README.md) | [09 · Security](09-security-engineering/README.md) |
-| [02 · Systems programming](02-systems-programming/README.md) | [06 · Distributed systems](06-distributed-systems/README.md) | [10 · Architecture](10-system-architecture/README.md) |
-| [03 · Software design](03-software-design/README.md) | [07 · Data engineering](07-data-engineering/README.md) | [11 · Retrieval and agents](11-ai-agentic-engineering/README.md) |
-| [04 · Databases](04-database-engineering/README.md) | [08 · Reliability](08-platform-reliability/README.md) | [12 · Applied research](12-engineering-research/README.md) |
+| [M01 · Computational foundations](01-computational-foundations/README.md) | [M05 · API and integration](05-api-integration/README.md) | [M09 · Security engineering](09-security-engineering/README.md) |
+| [M02 · Systems programming](02-systems-programming/README.md) | [M06 · Distributed systems](06-distributed-systems/README.md) | [M10 · System architecture](10-system-architecture/README.md) |
+| [M03 · Software design](03-software-design/README.md) | [M07 · Data engineering](07-data-engineering/README.md) | [M11 · Retrieval and agents](11-ai-agentic-engineering/README.md) |
+| [M04 · Database engineering](04-database-engineering/README.md) | [M08 · Platform and reliability](08-platform-reliability/README.md) | [M12 · Applied research](12-engineering-research/README.md) |
 
 [Curriculum and technology choices](ENGINEERING-CURRICULUM.md) · [Industry patterns](INDUSTRY-CATALOG.md) · [Roadmap and project boards](ROADMAP.md)
 

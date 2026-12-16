@@ -1,8 +1,10 @@
-# Distributed systems
+# M06 · Distributed systems
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **14 required exercises** · Workshop IDs 035–036, 087–091, 162–168
+
+Run the full module with `python -m lessons.workshop M06` from the Engineering Portfolio root.
 
 ## How can a resource reject a stale writer?
 
