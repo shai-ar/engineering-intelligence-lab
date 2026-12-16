@@ -1,10 +1,12 @@
-# HELIX · Reliability control plane
+# HELIX — Enterprise Reliability Intelligence & Control Plane
 
 [Engineering Intelligence Lab](../../README.md) · [Platform and reliability](../README.md) · [Architecture](docs/architecture.md) · [Runbooks](docs/operations.md)
 
 HELIX is a Python reservation service backed by SQLite. Its central invariant is simple. A successful booking consumes one unit of inventory, and replaying the same request consumes none. The tests exercise that rule under contention and after failures.
 
 A second experiment evaluates a proposed release against a service-level objective. The local gate uses a time budget. The live gate reads request metrics from Prometheus.
+
+For a single local verification run, use `make verify` in the service directory. The [OpenAPI contract](openapi.json) describes the authenticated interface. The [telemetry guide](docs/telemetry.md) covers read-only reliability analysis.
 
 ## What to inspect
 
@@ -119,3 +121,29 @@ GitHub Actions runs transaction tests, regression policy checks, isolated HTTP f
 ## Operational safety and ownership
 
 All original HELIX implementation and documents are copyright © 2026 Shailesh Arora. **All rights reserved.** Public visibility does not grant a general redistribution, reuse or commercial license; third-party platform and tool licenses remain their respective owners' property. Do not copy real customer records or secrets into demonstrations. This repository is a reference implementation, not evidence that the author operated Booking.com infrastructure.
+
+## Local verification
+
+Run `python -B -m scripts.verify_lab` from this directory. The exercise creates
+a temporary SQLite store and an ephemeral loopback listener. It checks recovery,
+then accounts for 50 concurrent requests against the 19 remaining units and
+checks the duration histogram. Run `python -I scripts/audit.py` for the
+source and workflow pattern audit. These checks do not authorize deployment.
+
+The live gate accepts only local Prometheus on port 9090. It uses one evaluation
+timestamp, rejects redirects and requires a healthy recent scrape. Scrape health
+cannot establish complete coverage of the requested historical window.
+The Kubernetes policy requires a network-policy-capable CNI and restricts
+ingress to same-namespace pods labeled `helix-client=true`. The lab lacks
+authenticated user and tenant boundaries. Keep it isolated.
+
+### Additional controls
+
+- [Mutual TLS, role permissions, tenant storage and quotas](docs/identity.md)
+- [Encrypted offline backup and restore](docs/backup.md)
+- [Fault controls, replay behavior and release status](docs/security.md)
+- [Declared dependency inventory](sbom.cdx.json) and [third-party notices](THIRD_PARTY.md)
+
+The reservation server uses the standard library. The separate backup command
+requires the approved dependencies in requirements-backup.txt. Run
+`python -B -m scripts.readiness` for local verification and release blockers.

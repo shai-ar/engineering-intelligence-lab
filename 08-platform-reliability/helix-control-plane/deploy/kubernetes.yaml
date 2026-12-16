@@ -14,8 +14,11 @@ spec:
       labels: {app: helix-lab}
     spec:
       securityContext:
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
         runAsNonRoot: true
         runAsUser: 10001
+      automountServiceAccountToken: false
       containers:
         - name: helix
           image: helix-reliability:local
@@ -23,6 +26,7 @@ spec:
           ports: [{containerPort: 8080}]
           env:
             - {name: HELIX_HOST, value: "0.0.0.0"}
+            - {name: HELIX_ISOLATED_LAB, value: "1"}
             - {name: HELIX_DB, value: "/data/helix.sqlite3"}
           volumeMounts: [{name: store, mountPath: /data}]
           readinessProbe:
@@ -36,6 +40,7 @@ spec:
             limits: {cpu: "500m", memory: "256Mi"}
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
             capabilities: {drop: [ALL]}
       volumes:
         - name: store
@@ -47,3 +52,18 @@ metadata: {name: helix-lab}
 spec:
   selector: {app: helix-lab}
   ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: helix-lab}
+spec:
+  podSelector:
+    matchLabels: {app: helix-lab}
+  policyTypes: [Ingress, Egress]
+  egress: []
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {helix-client: "true"}
+      ports:
+        - {protocol: TCP, port: 8080}

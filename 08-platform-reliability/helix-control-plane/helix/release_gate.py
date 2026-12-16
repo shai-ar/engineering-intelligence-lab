@@ -1,12 +1,16 @@
 """Deterministic error-budget policy; nonzero exit blocks deployment."""
 import argparse
 import json
+import math
+from decimal import Decimal
 
 
 def decision(slo, window_minutes, bad_minutes, release_cost_minutes):
+    if not all(map(math.isfinite, (slo, window_minutes, bad_minutes, release_cost_minutes))):
+        raise ValueError("nonfinite policy input")
     if not 0 < slo < 100 or window_minutes <= 0 or min(bad_minutes, release_cost_minutes) < 0:
         raise ValueError("invalid budget inputs")
-    budget = window_minutes * (1 - slo / 100)
+    budget = float(Decimal(str(window_minutes)) * (100 - Decimal(str(slo))) / 100)
     remaining = budget - bad_minutes - release_cost_minutes
     return {"allow": remaining >= 0, "budget_minutes": round(budget, 4), "remaining_after_release_minutes": round(remaining, 4)}
 
