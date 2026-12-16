@@ -39,8 +39,7 @@ is outside the workshop count.
 
 ## Reproduction and review
 
-
-Use the [portfolio revision][catalog] from [review #55][review]. From its
+Use the [portfolio revision][catalog] from [review #56][review]. From its
 root, run the following with Python 3.11+ and SQLite.
 
 ```sh
@@ -58,10 +57,10 @@ Use the [acceptance ledger][ledger] for review state and exact workflow runs.
 The inventory is a snapshot of review code. Publication on the default branch
 requires maintainer integration and a fresh verification of that revision.
 
-[catalog]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/lessons/workshop/README.md
-[contracts]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/lessons/retrieval/README.md
-[architecture]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/lessons/003-distributed-resilience/architecture.md
-[procedure]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/docs/integrated-acceptance.md
-[review]: https://github.com/shai-ar/engineering-portfolio/pull/55
+[catalog]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/lessons/workshop/README.md
+[contracts]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/lessons/retrieval/README.md
+[architecture]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/lessons/003-distributed-resilience/architecture.md
+[procedure]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/docs/integrated-acceptance.md
+[review]: https://github.com/shai-ar/engineering-portfolio/pull/56
 [ledger]: https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692
-[manifest]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/lessons/workshop/core.tsv
+[manifest]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/lessons/workshop/core.tsv
