@@ -1,6 +1,7 @@
 services:
   helix:
     build: .
+    environment: {HELIX_ISOLATED_LAB: "1", HELIX_HOST: "0.0.0.0"}
     ports: ["127.0.0.1:8080:8080"]
     volumes: ["helix-data:/data"]
     read_only: true

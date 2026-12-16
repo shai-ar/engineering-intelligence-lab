@@ -1,0 +1,306 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HELIX — Enterprise Reliability Intelligence & Control Plane",
+    "version": "1.0.0",
+    "license": {
+      "name": "Proprietary. Copyright © 2026 Shailesh Arora. All rights reserved."
+    }
+  },
+  "security": [
+    {
+      "clientCertificate": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "clientCertificate": {
+        "type": "mutualTLS"
+      }
+    }
+  },
+  "paths": {
+    "/reservations": {
+      "post": {
+        "operationId": "reserve",
+        "description": "Minimum role writer",
+        "responses": {
+          "403": {
+            "description": "Access denied"
+          },
+          "429": {
+            "description": "Tenant quota exceeded"
+          },
+          "503": {
+            "description": "Unavailable"
+          },
+          "200": {
+            "description": "Replayed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "customer_id",
+                    "item_id",
+                    "booking_id",
+                    "state",
+                    "replayed"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "customer_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "item_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "booking_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "state": {
+                      "const": "confirmed"
+                    },
+                    "replayed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "customer_id",
+                    "item_id",
+                    "booking_id",
+                    "state",
+                    "replayed"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "customer_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "item_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "booking_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "state": {
+                      "const": "confirmed"
+                    },
+                    "replayed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "409": {
+            "description": "Unavailable inventory or key conflict"
+          },
+          "413": {
+            "description": "Invalid size"
+          },
+          "415": {
+            "description": "JSON required"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Maximum 4096 bytes",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "customer_id",
+                  "item_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "customer_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                  },
+                  "item_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "operationId": "metrics",
+        "description": "Minimum role monitor",
+        "responses": {
+          "403": {
+            "description": "Access denied"
+          },
+          "429": {
+            "description": "Tenant quota exceeded"
+          },
+          "503": {
+            "description": "Unavailable"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/room-101": {
+      "get": {
+        "operationId": "inventory",
+        "description": "Minimum role reader",
+        "responses": {
+          "403": {
+            "description": "Access denied"
+          },
+          "429": {
+            "description": "Tenant quota exceeded"
+          },
+          "503": {
+            "description": "Unavailable"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "item_id",
+                    "available"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "item_id": {
+                      "const": "room-101"
+                    },
+                    "available": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "healthz",
+        "description": "Minimum role monitor",
+        "responses": {
+          "403": {
+            "description": "Access denied"
+          },
+          "429": {
+            "description": "Tenant quota exceeded"
+          },
+          "503": {
+            "description": "Unavailable"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "alive"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "readyz",
+        "description": "Minimum role monitor",
+        "responses": {
+          "403": {
+            "description": "Access denied"
+          },
+          "429": {
+            "description": "Tenant quota exceeded"
+          },
+          "503": {
+            "description": "Unavailable"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "ready"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
