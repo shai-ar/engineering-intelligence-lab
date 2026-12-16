@@ -99,6 +99,6 @@ Configuration and architecture examples; live Claude Code execution not verified
 
 ## Portfolio stewardship
 
-Engineering Intelligence Lab is the personal engineering portfolio of Shailesh Arora (@shai-ar), organized around independent technical research, architecture exploration and reproducible reference implementations. Research direction and publication are under the portfolio owner's stewardship. Development uses modern engineering tools, including AI-assisted workflows. Implementation evidence, design assumptions and limitations are documented in the corresponding repositories.
+Engineering Intelligence Lab is the personal engineering portfolio of Shailesh Arora (@shai-ar), organized around independent technical research, architecture exploration and reproducible reference implementations. Research direction and publication are under the portfolio owner's stewardship. Development includes AI-assisted workflows. Implementation evidence, design assumptions and limitations are documented in the corresponding repositories.
 
 [Rights notice](NOTICE.md) · [Security policy](SECURITY.md) · [Contribution policy](CONTRIBUTING.md)
