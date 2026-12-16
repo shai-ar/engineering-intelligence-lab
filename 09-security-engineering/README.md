@@ -18,13 +18,20 @@ Four SQLite connections race for one grant. Only one succeeds, and a subsequent 
 
 [Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/approvals/README.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
 
+## Security case studies
+
+[Run the three cases](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-cases.md) from the Engineering Portfolio root. They share the portfolio controls and complement the twelve required exercises.
+
+| Case | Decision | Also covered in |
+|---|---|---|
+| [Document security](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/document-security.md) | Does the record belong to this caller, and where can its title be rendered? | [M09 verification matrix](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-verification.md) |
+| [API policy](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-cases.md#api-authorization-and-quotas) | Is this operation permitted, and can the local quota admit it? | [M05 · API and integration](../05-api-integration/README.md) |
+| [Vulnerability management](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-cases.md#finding-triage-and-remediation) | Which duplicates collapse, and what permits closure? | [M07 · Data engineering](../07-data-engineering/README.md) |
+
 ## Related implementations and reading
 
-- [AppSec](https://github.com/shai-ar/appsec-engineering-lab)
-- [API security](https://github.com/shai-ar/api-security-engineering)
 - [Release policy](https://github.com/shai-ar/devsecops-platform)
 - [LLM security](https://github.com/shai-ar/llm-security-platform)
-- [Finding lifecycle](https://github.com/shai-ar/vulnerability-management)
 - [Threat model](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/appsec-threat-model.md)
 - [Verification matrix](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-verification.md)
 
