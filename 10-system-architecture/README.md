@@ -1,16 +1,28 @@
 # System architecture
 
-[Curriculum](../ENGINEERING-CURRICULUM.md) · [Library index](../LIBRARY.md)
+[Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
-## Existing reference material
+**10 required exercises** · Workshop IDs 172–181
+
+## Will losing one zone leave enough replicas for a majority?
+
+From the root of [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio), run the following with Python 3.11+ and SQLite. [Setup guide](../START-HERE.md)
+
+```sh
+python -m lessons.workshop 176
+```
+
+Three replicas spread across three zones survive any single-zone loss. Placing two in one zone creates a failure that breaks quorum.
+
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/172-boundaries.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+## Related implementations and reading
 
 - [Architecture and tradeoffs](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/architecture.md)
 - [Product and cloud design](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/product-engineering.md)
 - [System design playbook](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/docs/product-system-design.md)
 - [Coordinator ADR](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/docs/coordinator-architecture.md)
 
-## Further study (planned)
+## Further study
 
-Independent architecture exercises with explicit alternatives and contracts.
-
-Source and tests remain in their original repositories. Consult each linked reference for scope, reproduction and evidence.
+Model correlated failures, regional capacity limits and recovery costs.

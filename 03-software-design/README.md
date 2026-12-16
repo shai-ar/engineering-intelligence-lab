@@ -1,15 +1,27 @@
 # Software design
 
-[Curriculum](../ENGINEERING-CURRICULUM.md) · [Library index](../LIBRARY.md)
+[Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
-## Existing reference material
+**12 required exercises** · Workshop IDs 142–146, 151–157
+
+## How can checkout pricing change without rewriting checkout?
+
+From the root of [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio), run the following with Python 3.11+ and SQLite. [Setup guide](../START-HERE.md)
+
+```sh
+python -m lessons.workshop 153
+```
+
+The caller supplies a fee function. A 10% fee raises 100 to 110, while a negative fee fails validation.
+
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/151-design.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+## Related implementations and reading
 
 - [Decision matrix](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/engineering-approach.md)
 - [20 engineering patterns](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/docs/patterns.md)
 - [40-pattern design playbook](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/docs/product-system-design.md)
 
-## Further study (planned)
+## Further study
 
-Comparative Java, C#, Kotlin and TypeScript implementations.
-
-Source and tests remain in their original repositories. Consult each linked reference for scope, reproduction and evidence.
+Compare interchangeable pricing contracts in Java, C#, Kotlin and TypeScript.

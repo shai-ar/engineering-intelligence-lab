@@ -1,15 +1,27 @@
 # Data engineering
 
-[Curriculum](../ENGINEERING-CURRICULUM.md) · [Library index](../LIBRARY.md)
+[Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
-## Existing reference material
+**12 required exercises** · Workshop IDs 052–056, 067–068, 117–121
+
+## Which out-of-order events should a pipeline accept?
+
+From the root of [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio), run the following with Python 3.11+ and SQLite. [Setup guide](../START-HERE.md)
+
+```sh
+python -m lessons.workshop 119
+```
+
+The latest timestamp sets a moving cutoff. With three ticks of tolerance, timestamps 4 and 8 arrive too late. An event on the boundary still qualifies.
+
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/117-pipelines.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+## Related implementations and reading
 
 - [Tenant-scoped BM25](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/retrieval.py)
 - [Canonical records](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/integration.py)
 - [SARIF normalization](https://github.com/shai-ar/vulnerability-management/blob/main/docs/sarif.md)
 
-## Further study (planned)
+## Further study
 
-CDC, batch, streaming, Spark, Flink, dbt and lineage remain planned.
-
-Source and tests remain in their original repositories. Consult each linked reference for scope, reproduction and evidence.
+Compare change capture, stream processing and lineage across larger pipelines.

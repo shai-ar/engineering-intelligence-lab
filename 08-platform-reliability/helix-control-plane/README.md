@@ -1,12 +1,12 @@
-# HELIX | Reliability Control Plane
+# HELIX · Reliability control plane
 
-**An independently authored, executable reliability engineering reference system.**
+[Engineering Intelligence Lab](../../README.md) · [Platform and reliability](../README.md) · [Architecture](docs/architecture.md) · [Runbooks](docs/operations.md)
 
-HELIX demonstrates how an engineering organization can make service reliability measurable, recoverable and a release-time constraint rather than an afterthought. The reference workload is an inventory-backed reservation API: a deliberately small business domain with difficult correctness requirements under concurrency, retries, deployment changes and partial failure.
+HELIX is a Python reservation service backed by SQLite. Its central invariant is simple. A successful booking consumes one unit of inventory, and replaying the same request consumes none. The tests exercise that rule under contention and after failures.
 
-> Status: reference implementation. The local transaction and recovery paths are executable and covered by tests. Multi-region operation, external paging and cloud-scale deployment are architecture exercises until independently validated in their target environments. No uptime, throughput or latency figures are claimed without test evidence.
+A second experiment evaluates a proposed release against a service-level objective. The local gate uses a time budget. The live gate reads request metrics from Prometheus.
 
-## Value proposition
+## What to inspect
 
 | Operational risk | HELIX control | Inspectable proof |
 |---|---|---|
@@ -37,24 +37,42 @@ flowchart LR
 
 ## Quick start
 
-Python 3.11+; no application dependencies:
+Use Python 3.11 or later with SQLite. From the repository root, enter the service directory first.
 
-```bash
-python -m unittest discover -s tests -v
-python -m helix.server
-# separate terminal
-curl -s http://127.0.0.1:8080/healthz
-curl -s -X POST http://127.0.0.1:8080/reservations \
-  -H 'Content-Type: application/json' -H 'Idempotency-Key: demo-001' \
-  -d '{"customer_id":"customer-1","item_id":"room-101"}'
-curl -s http://127.0.0.1:8080/metrics
-HELIX_TEST_MODE=1 python -m helix.server # use this mode only on loopback for the fault drill
-# in another terminal
-python scripts/exercise.py
-python scripts/load.py --requests 200 --workers 10
+```sh
+cd 08-platform-reliability/helix-control-plane
 ```
 
-Use a disposable local database for exercises: `HELIX_DB=/tmp/helix-demo.sqlite3 python -m helix.server`. `/admin/fault` is disabled unless `HELIX_TEST_MODE=1` and bound to loopback. Do not expose test mode on public interfaces.
+Run the tests and start a disposable service in **terminal 1** using a POSIX shell. The temporary directory keeps this run separate from any existing database.
+
+```sh
+python -m unittest discover -s tests -v
+demo_dir=$(mktemp -d)
+HELIX_HOST=127.0.0.1 HELIX_PORT=8765 HELIX_DB="$demo_dir/demo.sqlite3" HELIX_TEST_MODE=1 python -m helix.server
+```
+
+In **terminal 2**, enter the same service directory and run the following commands. Repeat the reservation request with the same key. On a fresh database the first response creates a booking and the second returns the original booking with `replayed` set to `true`. Inventory stays at 19 after the replay.
+
+```sh
+export HELIX_BASE=http://127.0.0.1:8765
+curl -fsS "$HELIX_BASE/readyz"
+curl -fsS "$HELIX_BASE/reservations" \
+  -H 'Content-Type: application/json' -H 'Idempotency-Key: demo-001' \
+  -d '{"customer_id":"customer-1","item_id":"room-101"}'
+curl -fsS "$HELIX_BASE/inventory/room-101"
+```
+
+### Fault and load exercises
+
+Keep the same terminals open. The fault drill temporarily rejects a request with HTTP 503 and then retries it after recovery. The burst deliberately exceeds the initial inventory. Expect HTTP 409 responses once it sells out.
+
+```sh
+python scripts/exercise.py
+python scripts/load.py --base "$HELIX_BASE" --requests 50 --workers 5
+curl -fsS "$HELIX_BASE/metrics"
+```
+
+Stop the server with Ctrl+C in terminal 1. Test mode enables the loopback fault endpoint. Keep it confined to an isolated local instance. A new temporary directory resets the inventory for another run.
 
 ### Containers and orchestration
 
@@ -67,13 +85,13 @@ The Kubernetes manifest is a **single-replica laboratory configuration** with ep
 
 ## Release control
 
-Error budget is a quantitative production decision, not a dashboard decoration:
+Calculate the remaining downtime allowance before a release. This example leaves 18.2 of the original 43.2 minutes available.
 
 ```bash
 python -m helix.release_gate --slo 99.9 --window-minutes 43200 --bad-minutes 10 --release-cost-minutes 15
 ```
 
-A release is blocked if the observed plus projected bad minutes exceeds the SLO window budget. This is a deliberately conservative illustrative gate, not a substitute for multiwindow burn-rate alerts or human incident command.
+The gate blocks a release when observed and projected downtime together exceed the window budget. This is a deliberately conservative illustrative gate, not a substitute for multiwindow burn-rate alerts or human incident command.
 
 When Prometheus has sufficient request history, use the live request-based gate instead:
 
