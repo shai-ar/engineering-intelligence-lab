@@ -18,6 +18,10 @@ The caller supplies a fee function. A 10% fee raises 100 to 110, while a negativ
 
 [Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/151-design.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
 
+## Spec-driven software delivery
+
+[P004 · Shared research budget](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/004-spec-driven-delivery/README.md) follows a requirement through concurrent acceptance tests, a failing policy change and a rollback rehearsal. Run `python -m scripts.deliver_budget` in the Engineering Portfolio checkout.
+
 ## Related implementations and reading
 
 - [Decision matrix](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/engineering-approach.md)

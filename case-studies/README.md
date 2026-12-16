@@ -6,6 +6,7 @@ Each study follows a decision through an implementation or design. Start with th
 
 | Case | Question | Where to start |
 |---|---|---|
+| Spec-driven software delivery | Can a policy change be reversed without losing prior agent spending? | [P004 · Executable specification and release rehearsal](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/004-spec-driven-delivery/README.md) |
 | Order-to-cash | How does the reporting view recover from duplicate delivery? | [System architecture and evidence](order-to-cash.md) |
 | Inventory reservation | Can simultaneous requests oversell the last unit? | [HELIX service](../08-platform-reliability/helix-control-plane/README.md) |
 | Enterprise resource allocation | How do retries and expiring holds affect capacity under contention? | [Transaction boundaries](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/resource-allocation.md) |
