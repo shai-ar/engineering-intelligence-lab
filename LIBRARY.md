@@ -17,7 +17,9 @@ Choose a module to see its design question and worked example. From the [Enginee
 
 [Applied case studies](case-studies/README.md) · [Industry patterns](INDUSTRY-CATALOG.md) · [Roadmap](ROADMAP.md)
 
-[Engineering workshop](docs/portfolio-evidence.md) · 150 required exercises and 101 electives with runnable examples.
+[Engineering workshop](docs/portfolio-evidence.md) · 150 required exercises and 113 electives with runnable examples.
+
+[Software essentials for AI systems](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/README.md#software-essentials-for-ai-systems) adds twelve electives on model contracts, inference reliability and release decisions. Run `python -m lessons.workshop ai-essentials` from the portfolio root for IDs 252–263.
 
 [Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
 

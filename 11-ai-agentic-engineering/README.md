@@ -6,6 +6,8 @@
 
 Run the full module with `python -m lessons.workshop M11` from the Engineering Portfolio root.
 
+[Software essentials for AI systems](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/README.md#software-essentials-for-ai-systems) adds twelve electives on model contracts, inference reliability and release decisions. Run `python -m lessons.workshop ai-essentials` from the portfolio root for IDs 252–263.
+
 ## Which documents disappear when a search probes only one topic?
 
 From the root of [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio), run the following with Python 3.11+ and SQLite. [Setup guide](../START-HERE.md)
