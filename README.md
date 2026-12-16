@@ -1,14 +1,15 @@
-# Engineering Intelligence Lab
+![Engineering Intelligence Lab](assets/lab-banner.svg)
 
-![Engineering Intelligence Lab — software architecture, AI systems, enterprise integration, data engineering, security and reliability](assets/lab-banner.svg)
+# Engineering Intelligence Lab · Shailesh Arora
 
-**Software Engineering · AI Engineering · Data Engineering · Enterprise Integration · Application Security · Cloud Architecture**
+[![HELIX correctness](https://github.com/shai-ar/engineering-intelligence-lab/actions/workflows/helix-ci.yml/badge.svg?branch=main)](https://github.com/shai-ar/engineering-intelligence-lab/actions/workflows/helix-ci.yml)
+[![HELIX integration](https://github.com/shai-ar/engineering-intelligence-lab/actions/workflows/helix-integration.yml/badge.svg?branch=main)](https://github.com/shai-ar/engineering-intelligence-lab/actions/workflows/helix-integration.yml)
 
-An independent, technology-agnostic engineering laboratory spanning computational foundations, software design, systems architecture, data, integration, security and AI. Languages and tools are selected according to problem constraints, not treated as the organizing identity.
+Explore how software behaves under pressure. The projects below test whether a reservation system can prevent overselling, an order can survive a worker crash, and a release can stay within its reliability budget.
 
-**[Engineering curriculum: foundations to advanced systems](ENGINEERING-CURRICULUM.md)** — capability roadmap with cross-language implementation directions.
+**[Start here](START-HERE.md)** · [Module library](LIBRARY.md) · [Workshop catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Case studies](case-studies/README.md) · [Evidence index](docs/portfolio-evidence.md)
 
-**[Start here: runnable examples and technical reading paths](START-HERE.md)** · [Research roadmap](ROADMAP.md)
+## Featured projects
 
 ## Engineering program boards
 
@@ -59,49 +60,48 @@ Five public GitHub Projects organize research, implementation and verified engin
 The sequence below is a capability map, not a historical claim about repository creation or employer projects. Public experiments are dated by their actual commits and CI evidence.
 
 | Track | Implemented reference work | Next engineering milestone |
+| Project | Engineering question | Inspect the evidence |
 |---|---|---|
-| 01 · Software foundations and architecture | [Algorithms, ledger, resilience](https://github.com/shai-ar/engineering-portfolio) | Concurrent transaction and recovery tests |
-| 02 · Enterprise integration and data | [Canonical contracts and API-led integration](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/enterprise-integration.md) | Schema evolution and replay-safe event pipeline |
-| 03 · Cloud, performance and reliability | [Product engineering and cloud alternatives](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/product-engineering.md) | Reproducible load and fault-injection experiments |
-| 04 · Application security and DevSecOps | [AppSec](https://github.com/shai-ar/appsec-engineering-lab) · [API security](https://github.com/shai-ar/api-security-engineering) · [DevSecOps](https://github.com/shai-ar/devsecops-platform) · [Vulnerability management](https://github.com/shai-ar/vulnerability-management) · [Secure travel](https://github.com/shai-ar/secure-travel-architecture) | Authenticated release evidence and security integration tests |
-| 05 · AI and agentic engineering | [Agent research](https://github.com/shai-ar/ai-engineering-research-lab) · [LLM security](https://github.com/shai-ar/llm-security-platform) | Tool hooks, session persistence, resumption, forking and scoped handoffs |
+| [HELIX · Reliability control plane](08-platform-reliability/helix-control-plane/README.md) | What happens when two clients reserve the last unit? | [Transaction tests](08-platform-reliability/helix-control-plane/tests/test_reservations.py) · [Design decisions](08-platform-reliability/helix-control-plane/docs/decisions.md) |
+| [Order-to-cash system](case-studies/order-to-cash.md) | How does an order reach a reporting view after a broker restart? | [Recovery drill](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/003-distributed-resilience/broker-recovery.md) · [Worker](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/worker.py) |
+| [Retrieval lab](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/retrieval) | Which relevant documents can a single topic bucket miss? | [Ranking tests](https://github.com/shai-ar/engineering-portfolio/blob/main/tests/test_retrieval_lessons.py) · [Evaluation method](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/retrieval-benchmark.md) |
+| [Approval lifecycle](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/approvals) | Can four concurrent workers consume the same approval? | [Grant store](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/approvals.py) · [Race test](https://github.com/shai-ar/engineering-portfolio/blob/main/tests/test_approval_lessons.py) |
 
-### Delivery evidence
+## Try a release decision
 
 - 2026-12-14: [Controlled agentic experiments](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49211291466) — 82 matched synthetic fixtures, 76 negative-control violations and zero protected violations; partial integration and failure-invariant harnesses completed successfully. [Raw CI artifact](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49211291466/artifacts/16716543992) · [Manuscript](AGENTIC-WHITE-PAPER.md). Delegation and full enterprise integration remain pending; no production guarantee.
 
 - 2026-12-09: [Coordinator–subagent release assessment](https://github.com/shai-ar/ai-engineering-research-lab/commit/9ae2aaae8466694cc3fa4b99bf710c2e5cda4a62) — [regression](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48274038274), [security](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48274038303), [secret audit](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48274038329) passed.
 - [Scheduled regression workflow](https://github.com/shai-ar/ai-engineering-research-lab/actions/workflows/ci.yml) — ongoing verification; scheduled execution is distinct from new development.
+From this repository’s root, run the HELIX policy with Python 3.11 or later. This example needs no running services.
 
-### Delivery governance
+```sh
+cd 08-platform-reliability/helix-control-plane
+python -m helix.release_gate --slo 99.9 --window-minutes 43200 --bad-minutes 10 --release-cost-minutes 15
+```
 
-Track work from research through specification, implementation, testing and maintainer review. Keep planned work distinct from verified experiments. Publish synthetic examples only; no employer systems, personal records or credentials. See [portfolio roadmap](ROADMAP.md) for board-ready workstreams.
+A 99.9% availability target allows **43.2 minutes** of downtime over 30 days. Subtract 10 minutes already used and 15 minutes projected for the release. The gate permits the change with **18.2 minutes remaining**. Change the projected cost to 35 minutes to see the gate block it.
 
-## Engineering principles
+## Twelve modules, one workshop
 
-- Specification-driven development, explicit contracts and acceptance tests.
-- Secure by design: least privilege, threat modelling and defense in depth.
-- Reliability: bounded retries, idempotency, recovery and observability.
-- Performance: measure before optimizing; publish reproducible evidence.
-- Research: distinguish hypotheses, implemented prototypes and verified results.
+The companion [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio) hosts **150 required exercises and 101 electives**. Each module guide below links to a runnable example, its expected result and the source.
 
-## Research directions
+[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
 
-Distributed systems, streaming data, lakehouse architectures, agent teams, MCP, RAG, model serving, enterprise APIs, cloud infrastructure and security automation.
+| Foundations | Building services | Design and evaluation |
+|---|---|---|
+| [M01 · Computational foundations](01-computational-foundations/README.md) | [M05 · API and integration](05-api-integration/README.md) | [M09 · Security engineering](09-security-engineering/README.md) |
+| [M02 · Systems programming](02-systems-programming/README.md) | [M06 · Distributed systems](06-distributed-systems/README.md) | [M10 · System architecture](10-system-architecture/README.md) |
+| [M03 · Software design](03-software-design/README.md) | [M07 · Data engineering](07-data-engineering/README.md) | [M11 · Retrieval and agents](11-ai-agentic-engineering/README.md) |
+| [M04 · Database engineering](04-database-engineering/README.md) | [M08 · Platform and reliability](08-platform-reliability/README.md) | [M12 · Applied research](12-engineering-research/README.md) |
 
-Projects use synthetic data and educational reference implementations. See individual repositories for execution evidence, limitations and planned work.
+[Curriculum and technology choices](ENGINEERING-CURRICULUM.md) · [Industry patterns](INDUSTRY-CATALOG.md) · [Roadmap and project boards](ROADMAP.md)
 
-## AI-native product and system design
+## How to read the results
 
-- [Claude Code engineering constitution](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/CLAUDE.md)
-- [Specialist agents and reusable skills](https://github.com/shai-ar/ai-engineering-research-lab/tree/main/.claude)
-- [Product and system design playbook: 40 patterns](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/docs/product-system-design.md)
+The projects use synthetic fixtures. The [evidence index](docs/portfolio-evidence.md) pins the tested implementation and maps exercises to subjects. The [acceptance ledger](https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692) records exact revisions, workflow results and remaining review steps. Local measurements describe the documented experiments. They do not establish production capacity or operating history.
 
-Configuration and architecture examples; live Claude Code execution not verified.
-
-## Portfolio stewardship
-
-Engineering Intelligence Lab is the personal engineering portfolio of Shailesh Arora (@shai-ar), organized around independent technical research, architecture exploration and reproducible reference implementations. Research direction and publication are under the portfolio owner's stewardship. Development uses modern engineering tools, including AI-assisted workflows. Implementation evidence, design assumptions and limitations are documented in the corresponding repositories.
+---
 
 [Rights notice](NOTICE.md) · [Security policy](SECURITY.md) · [Contribution policy](CONTRIBUTING.md)
 
@@ -112,3 +112,4 @@ The [experimental workflow](https://github.com/shai-ar/engineering-intelligence-
 ### Approval recovery security regression
 
 The [experimental CI run 49273815890](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/49273815890) completed successfully at revision `0a850265589b08b54f251704686ee3e2193de9b1`, including the approval-expiry recovery harness. This covers valid approval, expiry boundary, tenant mismatch and changed artifact in a synthetic clock environment; it does not establish production clock integrity or distributed atomicity. Reproduce using the pinned environment in the experimental workflow: `python experiments/agentic_approval_expiry_recovery.py`. Raw artifact contents require separate inspection.
+Maintained by [Shailesh Arora](https://github.com/shai-ar) · [Rights and attribution](NOTICE.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)

@@ -24,7 +24,7 @@ These issues were published on 2026-12-09 as planned work. The account owner has
 
 | Program | Work items |
 |---|---|
-| Enterprise Software & Architecture | [Concurrent ledger integrity](https://github.com/shai-ar/engineering-portfolio/issues/1), [Concurrent travel booking](https://github.com/shai-ar/secure-travel-architecture/issues/3) |
+| Enterprise Software & Architecture | [Concurrent ledger integrity](https://github.com/shai-ar/engineering-portfolio/issues/1), [Travel case study](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/travel.md), [Unified reservation lifecycle](https://github.com/shai-ar/secure-travel-architecture/issues/8) |
 | Data Engineering & Enterprise Integration | [Versioned event contracts and replay](https://github.com/shai-ar/engineering-portfolio/issues/2) |
 | Cloud, Performance & Reliability | [Load and fault injection](https://github.com/shai-ar/engineering-portfolio/issues/3) |
 | Application Security & DevSecOps | [Release evidence](https://github.com/shai-ar/devsecops-platform/issues/3), [HTTP authorization](https://github.com/shai-ar/api-security-engineering/issues/3), [Threat-driven regression](https://github.com/shai-ar/appsec-engineering-lab/issues/3), [SARIF lifecycle](https://github.com/shai-ar/vulnerability-management/issues/3) |
@@ -35,6 +35,8 @@ These issues were published on 2026-12-09 as planned work. The account owner has
 The synthetic order-to-cash system now has a [runnable distributed reference implementation](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/distributed-enterprise.md) with scoped HTTP endpoints, PostgreSQL transactional outbox, RabbitMQ message delivery, idempotent worker projections, local model-assisted read-only investigations, a TLS self-hosted overlay and automated backup/restore verification. [Latest five workflows passed](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957390), including separate [hardened deployment CI](https://github.com/shai-ar/engineering-portfolio/actions/runs/48289957529). The running service has not been deployed to a personal or production host. OIDC, separation of runtime database identities, broker ACLs, observability and sustained load remain open.
 
 Read the [profile](https://github.com/shai-ar) for the capability map and existing implementation evidence. Review issue acceptance criteria before implementation; update status only from actual evidence.
+
+[Portfolio integration evidence](docs/portfolio-evidence.md) · The workshop is integrated. Individual issue acceptance and independent review remain separate gates.
 
 ## Verified cross-program implementation milestones
 

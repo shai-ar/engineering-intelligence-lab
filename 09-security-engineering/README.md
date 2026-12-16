@@ -1,19 +1,41 @@
-# Security engineering
+# M09 · Security engineering
 
-[Curriculum](../ENGINEERING-CURRICULUM.md) · [Library index](../LIBRARY.md)
+[Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
-## Existing reference material
+**12 required exercises** · Workshop IDs 017–020, 102–106, 169–171
 
-- [AppSec](https://github.com/shai-ar/appsec-engineering-lab)
-- [API security](https://github.com/shai-ar/api-security-engineering)
+Run the full module with `python -m lessons.workshop M09` from the Engineering Portfolio root.
+
+## Can two workers consume the same approval?
+
+From the root of [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio), run the following with Python 3.11+ and SQLite. [Setup guide](../START-HERE.md)
+
+```sh
+python -m lessons.workshop 020
+```
+
+Four SQLite connections race for one grant. Only one succeeds, and a subsequent attempt fails. External effects need separate idempotency controls.
+
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/approvals/README.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+## Security case studies
+
+[Run the three cases](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-cases.md) from the Engineering Portfolio root. They share the portfolio controls and complement the twelve required exercises.
+
+| Case | Decision | Also covered in |
+|---|---|---|
+| [Document security](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/document-security.md) | Does the record belong to this caller, and where can its title be rendered? | [M09 verification matrix](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-verification.md) |
+| [API policy](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-cases.md#api-authorization-and-quotas) | Is this operation permitted, and can the local quota admit it? | [M05 · API and integration](../05-api-integration/README.md) |
+| [Vulnerability management](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-cases.md#finding-triage-and-remediation) | Which duplicates collapse, and what permits closure? | [M07 · Data engineering](../07-data-engineering/README.md) |
+
+## Related implementations and reading
+
+- [Travel controls and finding verification](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/travel.md#reproduce-the-checks)
 - [Release policy](https://github.com/shai-ar/devsecops-platform)
 - [LLM security](https://github.com/shai-ar/llm-security-platform)
-- [Finding lifecycle](https://github.com/shai-ar/vulnerability-management)
 - [Threat model](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/appsec-threat-model.md)
 - [Verification matrix](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-verification.md)
 
-## Further study (planned)
+## Further study
 
-OIDC, authenticated evidence, scanner integration and adversarial evaluations.
-
-Source and tests remain in their original repositories. Consult each linked reference for scope, reproduction and evidence.
+Evaluate federated identity, authenticated evidence and scanner integration.

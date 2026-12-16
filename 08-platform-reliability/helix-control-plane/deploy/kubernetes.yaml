@@ -1,0 +1,69 @@
+# Single-node lab ONLY. Ephemeral storage and sqlite prohibit safe multi-replica scale-out.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-lab
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: helix-lab}
+  template:
+    metadata:
+      labels: {app: helix-lab}
+    spec:
+      securityContext:
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+        runAsNonRoot: true
+        runAsUser: 10001
+      automountServiceAccountToken: false
+      containers:
+        - name: helix
+          image: helix-reliability:local
+          imagePullPolicy: Never
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: HELIX_HOST, value: "0.0.0.0"}
+            - {name: HELIX_ISOLATED_LAB, value: "1"}
+            - {name: HELIX_DB, value: "/data/helix.sqlite3"}
+          volumeMounts: [{name: store, mountPath: /data}]
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8080}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: "100m", memory: "64Mi"}
+            limits: {cpu: "500m", memory: "256Mi"}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+      volumes:
+        - name: store
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: helix-lab}
+spec:
+  selector: {app: helix-lab}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: helix-lab}
+spec:
+  podSelector:
+    matchLabels: {app: helix-lab}
+  policyTypes: [Ingress, Egress]
+  egress: []
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {helix-client: "true"}
+      ports:
+        - {protocol: TCP, port: 8080}
