@@ -24,7 +24,7 @@ These issues were published on 2026-12-09 as planned work. The account owner has
 
 | Program | Work items |
 |---|---|
-| Enterprise Software & Architecture | [Concurrent ledger integrity](https://github.com/shai-ar/engineering-portfolio/issues/1), [Concurrent travel booking](https://github.com/shai-ar/secure-travel-architecture/issues/3) |
+| Enterprise Software & Architecture | [Concurrent ledger integrity](https://github.com/shai-ar/engineering-portfolio/issues/1), [Travel case study](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/travel.md), [Unified reservation lifecycle](https://github.com/shai-ar/secure-travel-architecture/issues/8) |
 | Data Engineering & Enterprise Integration | [Versioned event contracts and replay](https://github.com/shai-ar/engineering-portfolio/issues/2) |
 | Cloud, Performance & Reliability | [Load and fault injection](https://github.com/shai-ar/engineering-portfolio/issues/3) |
 | Application Security & DevSecOps | [Release evidence](https://github.com/shai-ar/devsecops-platform/issues/3), [HTTP authorization](https://github.com/shai-ar/api-security-engineering/issues/3), [Threat-driven regression](https://github.com/shai-ar/appsec-engineering-lab/issues/3), [SARIF lifecycle](https://github.com/shai-ar/vulnerability-management/issues/3) |
