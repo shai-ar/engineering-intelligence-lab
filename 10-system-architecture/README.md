@@ -20,6 +20,7 @@ Three replicas spread across three zones survive any single-zone loss. Placing t
 
 ## Related implementations and reading
 
+- [Secure travel architecture](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/travel.md)
 - [Architecture and tradeoffs](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/architecture.md)
 - [Product and cloud design](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/product-engineering.md)
 - [System design playbook](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/docs/product-system-design.md)

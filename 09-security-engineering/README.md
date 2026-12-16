@@ -30,6 +30,7 @@ Four SQLite connections race for one grant. Only one succeeds, and a subsequent 
 
 ## Related implementations and reading
 
+- [Travel controls and finding verification](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/travel.md#reproduce-the-checks)
 - [Release policy](https://github.com/shai-ar/devsecops-platform)
 - [LLM security](https://github.com/shai-ar/llm-security-platform)
 - [Threat model](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/appsec-threat-model.md)
