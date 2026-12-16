@@ -31,7 +31,9 @@ A 99.9% availability target allows **43.2 minutes** of downtime over 30 days. Su
 
 ## Twelve modules, one workshop
 
-The companion [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio) hosts **150 required exercises and 31 electives**. Each module guide below links to a runnable example, its expected result and the source.
+The companion [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio) hosts **150 required exercises and 101 electives**. Each module guide below links to a runnable example, its expected result and the source.
+
+[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
 
 | Foundations | Building services | Design and evaluation |
 |---|---|---|
