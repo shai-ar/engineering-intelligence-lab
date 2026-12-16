@@ -1,55 +1,67 @@
 # Engineering portfolio evidence index
 
-The [workshop catalog][catalog] on the portfolio review branch groups 150
-runnable exercises. The table assigns each ID once by its primary subject.
-A candidate is an inventory entry. Acceptance also requires a synthetic
-fixture, positive and negative checks, architecture, tradeoffs, limitations,
-reproduction instructions and independent verification. Excess examples in
-one subject cannot fill another subject's quota.
+The [workshop catalog][catalog] contains 150 required exercises and 31 electives.
+The [assignment file][manifest] gives each required exercise one primary subject.
+The first 150 IDs remain available. New exercises 151–181 address gaps in software
+design, integration, distributed systems, security and architecture. Independent
+review of learning objectives and evidence remains open.
 
-| Subject | Target | Candidates | Workshop IDs | Minimum gap |
-|---|---:|---:|---|---:|
-| Computational foundations | 12 | 19 | 021–024, 037–051 | 0 |
-| Systems programming | 10 | 10 | 057–061, 097–101 | 0 |
-| Software design | 12 | 5 | 142–146 | 7 |
-| Databases | 12 | 14 | 025–028, 072–081 | 0 |
-| API and integration | 14 | 10 | 062–066, 082–086 | 4 |
-| Distributed systems | 14 | 7 | 035–036, 087–091 | 7 |
-| Data engineering | 12 | 15 | 052–056, 067–071, 117–121 | 0 |
-| Platform and reliability | 12 | 16 | 033–034, 092–096, 112–116, 147–150 | 0 |
-| Security | 12 | 9 | 017–020, 102–106 | 3 |
-| Architecture | 10 | 0 | — | 10 |
-| AI, retrieval and agents | 16 | 31 | 001–016, 107–111, 127–131, 137–141 | 0 |
-| Applied research | 14 | 14 | 029–032, 122–126, 132–136 | 0 |
-| Total | 150 | 150 | 001–150 | 31 |
+| Subject | Required exercises | Workshop IDs |
+|---|---:|---|
+| Computational foundations | 12 | 021-024, 037-044 |
+| Systems programming | 10 | 057-061, 097-101 |
+| Software design | 12 | 142-146, 151-157 |
+| Databases | 12 | 025-028, 072-079 |
+| API and integration | 14 | 062-066, 082-086, 158-161 |
+| Distributed systems | 14 | 035-036, 087-091, 162-168 |
+| Data engineering | 12 | 052-056, 067-068, 117-121 |
+| Platform and reliability | 12 | 033-034, 092-096, 112-116 |
+| Security | 12 | 017-020, 102-106, 169-171 |
+| Architecture | 10 | 172-181 |
+| AI, retrieval and agents | 16 | 001-016 |
+| Applied research | 14 | 029-032, 122-126, 132-136 |
+| Total | 150 | 150 unique assignments |
 
-The minimum gap assumes every candidate in an undersupplied subject qualifies.
-Review existing [architecture experiments][architecture] and the
+Electives 045–051, 069–071, 080–081, 107–111, 127–131, 137–141 and 147–150
+remain available through the full catalog. They do not count toward another quota.
+
+## Review boundaries
+
+For each ID compare the executable fixture with its expected result and adverse
+case. Inspect the design tradeoff and stated limitation before accepting coverage.
+The inventory test validates quotas, unique identifiers and source mappings.
+It cannot establish that two learning objectives differ sufficiently.
+
+See [distributed architecture][architecture] for the boundaries between the
+order flow and isolated recovery experiments. The independent
 [HELIX control plane](../08-platform-reliability/helix-control-plane/README.md)
-before adding new work. A system or design document alone earns no lesson
-credit. Check for duplicate objectives even where IDs differ.
+is outside the workshop count.
 
 ## Reproduction and review
 
-Use the [portfolio revision][catalog] from [review #54][review]. From its
+
+Use the [portfolio revision][catalog] from [review #55][review]. From its
 root, run the following with Python 3.11+ and SQLite.
 
 ```sh
 python -m lessons.workshop list
 python -m lessons.workshop 001
+python -m lessons.workshop core
+python -m lessons.workshop all
 python -m unittest discover -s tests -p 'test_retrieval*.py' -v
 bash scripts/acceptance.sh
 ```
 
-[Retrieval contracts][contracts] document the first five candidates. The
+[Retrieval contracts][contracts] cover all 16 retrieval exercises. The
 [acceptance procedure][procedure] separates local checks from distributed CI.
 Use the [acceptance ledger][ledger] for review state and exact workflow runs.
 The inventory is a snapshot of review code. Publication on the default branch
 requires maintainer integration and a fresh verification of that revision.
 
-[catalog]: https://github.com/shai-ar/engineering-portfolio/blob/7d247cc79904df77e71aa61551e203131624a63f/lessons/workshop/README.md
-[contracts]: https://github.com/shai-ar/engineering-portfolio/blob/7d247cc79904df77e71aa61551e203131624a63f/lessons/retrieval/README.md
-[architecture]: https://github.com/shai-ar/engineering-portfolio/blob/7d247cc79904df77e71aa61551e203131624a63f/lessons/003-distributed-resilience/architecture.md
-[procedure]: https://github.com/shai-ar/engineering-portfolio/blob/7d247cc79904df77e71aa61551e203131624a63f/docs/integrated-acceptance.md
-[review]: https://github.com/shai-ar/engineering-portfolio/pull/54
+[catalog]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/lessons/workshop/README.md
+[contracts]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/lessons/retrieval/README.md
+[architecture]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/lessons/003-distributed-resilience/architecture.md
+[procedure]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/docs/integrated-acceptance.md
+[review]: https://github.com/shai-ar/engineering-portfolio/pull/55
 [ledger]: https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692
+[manifest]: https://github.com/shai-ar/engineering-portfolio/blob/3504617cec326f43294a2a9a8a205cc94e835aca/lessons/workshop/core.tsv
