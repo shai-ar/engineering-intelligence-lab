@@ -8,7 +8,7 @@ Each study follows a decision through an implementation or design. Start with th
 |---|---|---|
 | Order-to-cash | How does the reporting view recover from duplicate delivery? | [System architecture and evidence](order-to-cash.md) |
 | Inventory reservation | Can simultaneous requests oversell the last unit? | [HELIX service](../08-platform-reliability/helix-control-plane/README.md) |
-| Secure travel | Why do booking retries and expiring holds need different guarantees? | [Transaction boundaries](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/travel.md) |
+| Enterprise resource allocation | How do retries and expiring holds affect capacity under contention? | [Transaction boundaries](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/resource-allocation.md) |
 | Vulnerability management | Which duplicate takes priority and what permits closure? | [Finding triage and verification](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-cases.md#finding-triage-and-remediation) |
 | Revenue assurance | What evidence should a coordinator collect before escalating? | [Investigation specification](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/specs/revenue-assurance.md) |
 | Release security | What should happen when required evidence is missing? | [Release policy](https://github.com/shai-ar/devsecops-platform) |
