@@ -25,7 +25,7 @@ Each exercise should define the problem, constraints, baseline and alternatives,
 
 ## Domain case studies
 
-Order-to-cash is one generic synthetic distributed-system case study, alongside travel reservation, security automation and other independent examples. It does not implement Oracle Communications BRM, Portal software, proprietary opcodes or proprietary source. No employer or vendor code is included by implication. Domain expertise and general engineering primitives are separate.
+Order-to-cash is one generic synthetic distributed-system case study, alongside resource allocation, security automation and other independent examples. It does not implement Oracle Communications BRM, Portal software, proprietary opcodes or proprietary source. No employer or vendor code is included by implication. Domain expertise and general engineering primitives are separate.
 
 ## Existing evidence
 

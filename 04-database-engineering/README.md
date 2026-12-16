@@ -20,7 +20,7 @@ A savepoint isolates the optional bundle. The failed bundle rolls back, and the 
 
 ## Related implementations and reading
 
-- [Booking retries and inventory](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/travel.md)
+- [Idempotent allocation and concurrency](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/resource-allocation.md)
 - [Atomic ledger](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/ledger.py)
 - [Outbox, optimistic concurrency and idempotency](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/transaction_patterns.py)
 - [PostgreSQL schema](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/schema.sql)
