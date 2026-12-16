@@ -39,8 +39,9 @@ is outside the workshop count.
 
 ## Reproduction and review
 
-Use the [portfolio revision][catalog] from [review #56][review]. From its
-root, run the following with Python 3.11+ and SQLite.
+[PR #56][review] integrated the [portfolio revision][catalog] into main.
+To reproduce the published workshop from a fresh checkout, use Python 3.11+
+and SQLite. Run these commands from the engineering-portfolio root.
 
 ```sh
 python -m lessons.workshop list
@@ -54,13 +55,13 @@ bash scripts/acceptance.sh
 [Retrieval contracts][contracts] cover all 16 retrieval exercises. The
 [acceptance procedure][procedure] separates local checks from distributed CI.
 Use the [acceptance ledger][ledger] for review state and exact workflow runs.
-The inventory is a snapshot of review code. Publication on the default branch
-requires maintainer integration and a fresh verification of that revision.
+This index is pinned to the merge commit. Changes made later on main need
+their own validation before updating the evidence links.
 
-[catalog]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/lessons/workshop/README.md
-[contracts]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/lessons/retrieval/README.md
-[architecture]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/lessons/003-distributed-resilience/architecture.md
-[procedure]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/docs/integrated-acceptance.md
+[catalog]: https://github.com/shai-ar/engineering-portfolio/blob/da66914ff085c219dba0e3d614ac50ff0bfa1473/lessons/workshop/README.md
+[contracts]: https://github.com/shai-ar/engineering-portfolio/blob/da66914ff085c219dba0e3d614ac50ff0bfa1473/lessons/retrieval/README.md
+[architecture]: https://github.com/shai-ar/engineering-portfolio/blob/da66914ff085c219dba0e3d614ac50ff0bfa1473/lessons/003-distributed-resilience/architecture.md
+[procedure]: https://github.com/shai-ar/engineering-portfolio/blob/da66914ff085c219dba0e3d614ac50ff0bfa1473/docs/integrated-acceptance.md
 [review]: https://github.com/shai-ar/engineering-portfolio/pull/56
 [ledger]: https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692
-[manifest]: https://github.com/shai-ar/engineering-portfolio/blob/87a1e67d81d6b18094cbf029d25ad8e0f6a8f8fd/lessons/workshop/core.tsv
+[manifest]: https://github.com/shai-ar/engineering-portfolio/blob/da66914ff085c219dba0e3d614ac50ff0bfa1473/lessons/workshop/core.tsv

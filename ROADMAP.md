@@ -36,6 +36,8 @@ The synthetic order-to-cash system now has a [runnable distributed reference imp
 
 Read the [profile](https://github.com/shai-ar) for the capability map and existing implementation evidence. Review issue acceptance criteria before implementation; update status only from actual evidence.
 
+[Portfolio integration evidence](docs/portfolio-evidence.md) · The workshop is integrated. Individual issue acceptance and independent review remain separate gates.
+
 ## Verified cross-program implementation milestones
 
 - **Integrated application:** [single-process transactional workflow](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/enterprise-reference.md), then [PostgreSQL/RabbitMQ distributed deployment](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/distributed-enterprise.md).

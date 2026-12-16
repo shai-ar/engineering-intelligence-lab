@@ -17,6 +17,8 @@ Independent subject indexes, from foundations to advanced systems. Existing impl
 
 [Applied case studies](case-studies/README.md) · [Industry patterns](INDUSTRY-CATALOG.md) · [Roadmap](ROADMAP.md)
 
+[Engineering workshop](docs/portfolio-evidence.md) · 150 required exercises and 31 electives with runnable examples.
+
 ## Independent lesson: concurrent transactions
 
 [Lesson 001 — Concurrent transactions and idempotency](https://github.com/shai-ar/engineering-portfolio/blob/49bb31dc62ea2a9fb887d8b6fedcb01f667370b6/lessons/001-concurrent-transactions/README.md) adds four bounded race and rollback regression cases for roadmap issue #1. Implementation committed; [regression CI passed](https://github.com/shai-ar/engineering-portfolio/actions/runs/48368102864) and [secret audit passed](https://github.com/shai-ar/engineering-portfolio/actions/runs/48368102631). The four new cases cover conservation, duplicate debit prevention, conflict handling and rollback. Other workflows were pending at this update. The issue remains open for maintainer review.
