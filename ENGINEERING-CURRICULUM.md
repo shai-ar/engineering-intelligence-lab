@@ -17,6 +17,8 @@ Progress from computational foundations to architecture and research. Choose lan
 | 11 AI engineering | Retrieval, inference, evaluation, tool contracts, agent orchestration, MCP | Python, TypeScript, Go, local models |
 | 12 Research | Reproducible experiments, alternative designs, benchmark methodology | Select tools per hypothesis |
 
+[Runnable curriculum](docs/portfolio-evidence.md) · Subject assignments, reproduction commands and review criteria.
+
 ## Implementation standard
 
 Each exercise should define the problem, constraints, baseline and alternatives, complexity where applicable, runnable examples, tests, and measured evidence where relevant. Cross-language examples should share contracts and test vectors. Avoid translating every exercise into every language without a meaningful comparison.
