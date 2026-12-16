@@ -1,25 +1,25 @@
 # Engineering portfolio evidence index
 
 The [workshop catalog][catalog] contains 150 required exercises and 31 electives.
-The [assignment file][manifest] gives each required exercise one primary subject.
+The [assignment file][manifest] gives each required exercise one primary module.
 The first 150 IDs remain available. New exercises 151–181 address gaps in software
 design, integration, distributed systems, security and architecture. Independent
 review of learning objectives and evidence remains open.
 
-| Subject | Required exercises | Workshop IDs |
+| Module | Required exercises | Workshop IDs |
 |---|---:|---|
-| Computational foundations | 12 | 021-024, 037-044 |
-| Systems programming | 10 | 057-061, 097-101 |
-| Software design | 12 | 142-146, 151-157 |
-| Databases | 12 | 025-028, 072-079 |
-| API and integration | 14 | 062-066, 082-086, 158-161 |
-| Distributed systems | 14 | 035-036, 087-091, 162-168 |
-| Data engineering | 12 | 052-056, 067-068, 117-121 |
-| Platform and reliability | 12 | 033-034, 092-096, 112-116 |
-| Security | 12 | 017-020, 102-106, 169-171 |
-| Architecture | 10 | 172-181 |
-| AI, retrieval and agents | 16 | 001-016 |
-| Applied research | 14 | 029-032, 122-126, 132-136 |
+| M01 · Computational foundations | 12 | 021-024, 037-044 |
+| M02 · Systems programming | 10 | 057-061, 097-101 |
+| M03 · Software design | 12 | 142-146, 151-157 |
+| M04 · Database engineering | 12 | 025-028, 072-079 |
+| M05 · API and integration | 14 | 062-066, 082-086, 158-161 |
+| M06 · Distributed systems | 14 | 035-036, 087-091, 162-168 |
+| M07 · Data engineering | 12 | 052-056, 067-068, 117-121 |
+| M08 · Platform and reliability | 12 | 033-034, 092-096, 112-116 |
+| M09 · Security engineering | 12 | 017-020, 102-106, 169-171 |
+| M10 · System architecture | 10 | 172-181 |
+| M11 · Retrieval and agents | 16 | 001-016 |
+| M12 · Applied research | 14 | 029-032, 122-126, 132-136 |
 | Total | 150 | 150 unique assignments |
 
 Electives 045–051, 069–071, 080–081, 107–111, 127–131, 137–141 and 147–150

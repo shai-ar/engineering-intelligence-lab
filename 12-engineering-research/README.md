@@ -1,8 +1,10 @@
-# Engineering research
+# M12 · Applied research
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **14 required exercises** · Workshop IDs 029–032, 122–126, 132–136
+
+Run the full module with `python -m lessons.workshop M12` from the Engineering Portfolio root.
 
 ## When should a classifier send an item for review?
 

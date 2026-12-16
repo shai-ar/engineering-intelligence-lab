@@ -1,8 +1,10 @@
-# Database engineering
+# M04 · Database engineering
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **12 required exercises** · Workshop IDs 025–028, 072–079
+
+Run the full module with `python -m lessons.workshop M04` from the Engineering Portfolio root.
 
 ## Can a failed add-on leave the main reservation intact?
 

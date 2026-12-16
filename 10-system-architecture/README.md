@@ -1,8 +1,10 @@
-# System architecture
+# M10 · System architecture
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **10 required exercises** · Workshop IDs 172–181
+
+Run the full module with `python -m lessons.workshop M10` from the Engineering Portfolio root.
 
 ## Will losing one zone leave enough replicas for a majority?
 

@@ -1,8 +1,10 @@
-# Data engineering
+# M07 · Data engineering
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **12 required exercises** · Workshop IDs 052–056, 067–068, 117–121
+
+Run the full module with `python -m lessons.workshop M07` from the Engineering Portfolio root.
 
 ## Which out-of-order events should a pipeline accept?
 

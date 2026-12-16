@@ -1,8 +1,10 @@
-# Platform and reliability
+# M08 · Platform and reliability
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **12 required exercises** · Workshop IDs 033–034, 092–096, 112–116
+
+Run the full module with `python -m lessons.workshop M08` from the Engineering Portfolio root.
 
 ## What limits a burst of requests after an idle period?
 

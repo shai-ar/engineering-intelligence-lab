@@ -1,8 +1,10 @@
-# Computational foundations
+# M01 · Computational foundations
 
 [Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
 **12 required exercises** · Workshop IDs 021–024, 037–044
+
+Run the full module with `python -m lessons.workshop M01` from the Engineering Portfolio root.
 
 ## Can a build schedule contain a cycle?
 

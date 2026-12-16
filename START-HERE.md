@@ -1,6 +1,6 @@
 # Start here
 
-[Lab home](README.md) · [Subject library](LIBRARY.md) · [Evidence index](docs/portfolio-evidence.md)
+[Lab home](README.md) · [Module library](LIBRARY.md) · [Evidence index](docs/portfolio-evidence.md)
 
 Choose a path by the question you want to answer. **HELIX lives in this repository.** The **workshop and order system** live in the companion repository. Both local paths use Python 3.11+ with SQLite.
 
