@@ -1,8 +1,22 @@
 # Security engineering
 
-[Curriculum](../ENGINEERING-CURRICULUM.md) · [Library index](../LIBRARY.md)
+[Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
-## Existing reference material
+**12 required exercises** · Workshop IDs 017–020, 102–106, 169–171
+
+## Can two workers consume the same approval?
+
+From the root of [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio), run the following with Python 3.11+ and SQLite. [Setup guide](../START-HERE.md)
+
+```sh
+python -m lessons.workshop 020
+```
+
+Four SQLite connections race for one grant. Only one succeeds, and a subsequent attempt fails. External effects need separate idempotency controls.
+
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/approvals/README.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+## Related implementations and reading
 
 - [AppSec](https://github.com/shai-ar/appsec-engineering-lab)
 - [API security](https://github.com/shai-ar/api-security-engineering)
@@ -12,8 +26,6 @@
 - [Threat model](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/appsec-threat-model.md)
 - [Verification matrix](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-verification.md)
 
-## Further study (planned)
+## Further study
 
-OIDC, authenticated evidence, scanner integration and adversarial evaluations.
-
-Source and tests remain in their original repositories. Consult each linked reference for scope, reproduction and evidence.
+Evaluate federated identity, authenticated evidence and scanner integration.

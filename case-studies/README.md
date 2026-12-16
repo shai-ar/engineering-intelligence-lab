@@ -1,8 +1,15 @@
-# Independent applied case studies
+# Applied case studies
 
-- [Distributed order-to-cash](../case-studies/order-to-cash.md): synthetic transactions, messaging and local advisory inference.
-- [Travel reservation](https://github.com/shai-ar/secure-travel-architecture): atomic booking and independent hold expiry example.
-- [Agent investigation](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/specs/revenue-assurance.md): synthetic investigation specification and orchestration.
-- [Security release policy](https://github.com/shai-ar/devsecops-platform): fail-closed evidence evaluation.
+[Lab home](../README.md) · [Subject library](../LIBRARY.md) · [Industry patterns](../INDUSTRY-CATALOG.md)
 
-These are independent applications of reusable engineering concepts, not proprietary platform implementations.
+Each study follows a decision through an implementation or design. Start with the question, inspect the evidence, then identify the assumptions that would change in a deployed system.
+
+| Case | Question | Where to start |
+|---|---|---|
+| Order-to-cash | How does the reporting view recover from duplicate delivery? | [System architecture and evidence](order-to-cash.md) |
+| Inventory reservation | Can simultaneous requests oversell the last unit? | [HELIX service](../08-platform-reliability/helix-control-plane/README.md) |
+| Travel reservations | How do expiring holds interact with booking? | [Reservation architecture](https://github.com/shai-ar/secure-travel-architecture) |
+| Revenue assurance | What evidence should a coordinator collect before escalating? | [Investigation specification](https://github.com/shai-ar/ai-engineering-research-lab/blob/main/specs/revenue-assurance.md) |
+| Release security | What should happen when required evidence is missing? | [Release policy](https://github.com/shai-ar/devsecops-platform) |
+
+The studies use synthetic data. Specifications describe design choices. For execution results, follow the linked project’s tests and workflow records.

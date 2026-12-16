@@ -1,15 +1,27 @@
 # Distributed systems
 
-[Curriculum](../ENGINEERING-CURRICULUM.md) · [Library index](../LIBRARY.md)
+[Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
-## Existing reference material
+**14 required exercises** · Workshop IDs 035–036, 087–091, 162–168
+
+## How can a resource reject a stale writer?
+
+From the root of [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio), run the following with Python 3.11+ and SQLite. [Setup guide](../START-HERE.md)
+
+```sh
+python -m lessons.workshop 162
+```
+
+A write at epoch 3 succeeds. The resource rejects an older epoch and keeps the accepted value. A real system also needs a durable epoch allocator.
+
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/162-replication.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+## Related implementations and reading
 
 - [RabbitMQ relay and consumer](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/worker.py)
 - [Saga, outbox and replay primitives](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/transaction-patterns.md)
 - [Containerized distributed reference](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/distributed-enterprise.md)
 
-## Further study (planned)
+## Further study
 
-Kafka/NATS comparisons, replication, consensus and failure experiments.
-
-Source and tests remain in their original repositories. Consult each linked reference for scope, reproduction and evidence.
+Compare relay and consumer behavior across RabbitMQ, Kafka and NATS.

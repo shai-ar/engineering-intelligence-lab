@@ -1,20 +1,29 @@
 # Platform and reliability
 
-[Curriculum](../ENGINEERING-CURRICULUM.md) · [Library index](../LIBRARY.md)
+[Lab home](../README.md) · [Library](../LIBRARY.md) · [Curriculum](../ENGINEERING-CURRICULUM.md)
 
-## Existing reference material
+**12 required exercises** · Workshop IDs 033–034, 092–096, 112–116
+
+## What limits a burst of requests after an idle period?
+
+From the root of [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio), run the following with Python 3.11+ and SQLite. [Setup guide](../START-HERE.md)
+
+```sh
+python -m lessons.workshop 094
+```
+
+A token bucket admits two requests at tick 7. A third has to wait because idle time cannot refill the bucket beyond capacity.
+
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/092-flow.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+## Related implementations and reading
 
 - [Retries, bulkhead and error budget](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/industry-patterns.md)
 - [TLS deployment and backup](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/local-deployment.md)
 - [Concurrent workload](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/smoke.py)
 - [Recovery and role templates](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/operational-controls.md)
+- [HELIX reservation service and release policy](helix-control-plane/README.md)
 
-## Applied reference system
+## Further study
 
-**[HELIX — Reliability Control Plane](helix-control-plane/README.md)**: runnable transaction-safe reservation API, concurrent correctness regression, SLO release gate, Prometheus instrumentation, fault drills, capacity exercise, and Kubernetes laboratory deployment. The local capabilities are implemented and tested; multi-region delivery is documented as a future production architecture.
-
-## Further study (planned)
-
-Sustained load at scale, multi-region failover validation, Kubernetes persistence modernization, full infrastructure as code and real-user SLI ingestion.
-
-Source and tests remain in their original repositories. Consult each linked reference for scope, reproduction and evidence.
+Test sustained load, multi-region failover and release gates using real-user service indicators.
