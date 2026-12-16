@@ -23,7 +23,7 @@ The adapter maps a decimal string and an integer amount to one canonical event. 
 - [Canonical mapping](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/integration.py)
 - [MuleSoft/Boomi architecture](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/enterprise-integration.md)
 - [FastAPI endpoints](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/app.py)
-- [API authorization and rate limits](https://github.com/shai-ar/api-security-engineering)
+- [API authorization and rate limits](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-cases.md#api-authorization-and-quotas)
 
 ## Further study
 

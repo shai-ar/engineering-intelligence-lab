@@ -22,7 +22,7 @@ The latest timestamp sets a moving cutoff. With three ticks of tolerance, timest
 
 - [Tenant-scoped BM25](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/retrieval.py)
 - [Canonical records](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/integration.py)
-- [SARIF normalization](https://github.com/shai-ar/vulnerability-management/blob/main/docs/sarif.md)
+- [SARIF normalization](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/security-cases.md#finding-triage-and-remediation)
 
 ## Further study
 
