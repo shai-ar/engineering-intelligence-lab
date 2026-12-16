@@ -1,5 +1,7 @@
 # HELIX — Enterprise Reliability Intelligence & Control Plane
 
+**Owner and maintainer:** [Shailesh Arora](https://github.com/shai-ar) · [Proprietary rights](NOTICE.md) · [Contribution terms](../../CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY.md)
+
 [Engineering Intelligence Lab](../../README.md) · [Platform and reliability](../README.md) · [Architecture](docs/architecture.md) · [Runbooks](docs/operations.md)
 
 HELIX is a Python reservation service backed by SQLite. Its central invariant is simple. A successful booking consumes one unit of inventory, and replaying the same request consumes none. The tests exercise that rule under contention and after failures.
