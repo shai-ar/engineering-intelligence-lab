@@ -1,6 +1,6 @@
 # Engineering portfolio evidence index
 
-The [workshop catalog][catalog] contains 150 required exercises and 31 electives.
+The [workshop catalog][catalog] contains 150 required exercises and 101 electives.
 The [assignment file][manifest] gives each required exercise one primary module.
 The first 150 IDs remain available. New exercises 151–181 address gaps in software
 design, integration, distributed systems, security and architecture. Independent
@@ -24,6 +24,8 @@ review of learning objectives and evidence remains open.
 
 Electives 045–051, 069–071, 080–081, 107–111, 127–131, 137–141 and 147–150
 remain available through the full catalog. They do not count toward another quota.
+
+[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
 
 ## Review boundaries
 
