@@ -6,7 +6,7 @@
 
 Run the full module with `python -m lessons.workshop M01` from the Engineering Portfolio root.
 
-[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
+[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
 
 ## Can a build schedule contain a cycle?
 
@@ -18,7 +18,9 @@ python -m lessons.workshop 043
 
 The dependency planner finds a cycle between a and b. Removing one edge lets b run first. Compare both outcomes before changing the graph.
 
-[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/042-graphs.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/042-graphs.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+**Project example** · [P009 · Algorithm design](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/009-algorithm-design/README.md). Trace the order in which the priority queue settles a cheaper route. Run `python -m lessons P009` from the portfolio root.
 
 ## Related implementations and reading
 

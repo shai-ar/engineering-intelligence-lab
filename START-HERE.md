@@ -4,6 +4,12 @@
 
 Choose a path by the question you want to answer. **HELIX lives in this repository.** The **workshop and order system** live in the companion repository. Both local paths use Python 3.11+ with SQLite.
 
+## Choose a portfolio example
+
+The [13 project guides](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/README.md#project-guides) use P codes. Modules use M codes. In the Engineering Portfolio checkout, run `python -m lessons P006` for one search example, `python -m lessons.workshop M11` for the retrieval module or `python -m lessons.workshop 007` for a single exercise.
+
+Follow a search from [P005 · Retrieval primitives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/005-retrieval-primitives/README.md) through [P006 · Retrieval ranking](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/006-retrieval-ranking/README.md) to [P007 · Retrieval evaluation](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/007-retrieval-evaluation/README.md). Compare the ID of a missing candidate with the rank of a relevant result. The first points to candidate generation and the second to ordering.
+
 ## 1. Check a reservation system
 
 From the root of `engineering-intelligence-lab`, run the HELIX tests and try a release that exceeds its error budget.
@@ -31,10 +37,10 @@ Exercise 043 detects a circular build dependency. The test passes when the sched
 
 | ID | Question | Guide |
 |---|---|---|
-| `007` | Why can a topic filter lose half the relevant documents? | [Retrieval](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/retrieval) |
-| `020` | Which concurrent request consumes a grant? | [Approval lifecycle](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/approvals) |
-| `026` | Can a required reservation survive a failed add-on? | [SQLite savepoints](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/persistence) |
-| `176` | Can a service keep a majority after losing a zone? | [Architecture boundaries](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/172-boundaries.md) |
+| `007` | Why can a topic filter lose half the relevant documents? | [Retrieval](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/006-retrieval-ranking) |
+| `020` | Which concurrent request consumes a grant? | [Approval lifecycle](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/008-approval-lifecycle) |
+| `026` | Can a required reservation survive a failed add-on? | [SQLite savepoints](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/010-sqlite-isolation) |
+| `176` | Can a service keep a majority after losing a zone? | [Architecture boundaries](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/172-boundaries.md) |
 
 ## 3. Trace an order through recovery
 

@@ -16,7 +16,9 @@ python -m lessons.workshop 153
 
 The caller supplies a fee function. A 10% fee raises 100 to 110, while a negative fee fails validation.
 
-[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/151-design.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/151-design.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+**Project example** · [P011 · Usage pricing](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/011-usage-pricing/README.md). Check how changing a pricing rule affects corrections. Run `python -m lessons P011` from the portfolio root.
 
 ## Spec-driven software delivery
 
