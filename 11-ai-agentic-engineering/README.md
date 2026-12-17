@@ -18,7 +18,9 @@ python -m lessons.workshop 007
 
 The exhaustive scan returns two documents. Single-bucket selection returns one, giving 50% recall on this fixture. Compare the candidate sets before changing the query.
 
-[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/retrieval/README.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/006-retrieval-ranking/README.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+**Project example** · [P006 · Retrieval ranking](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/006-retrieval-ranking/README.md). Identify the missing document before comparing ranking metrics. Run `python -m lessons P006` from the portfolio root.
 
 ## Related implementations and reading
 

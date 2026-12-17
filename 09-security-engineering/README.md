@@ -16,7 +16,9 @@ python -m lessons.workshop 020
 
 Four SQLite connections race for one grant. Only one succeeds, and a subsequent attempt fails. External effects need separate idempotency controls.
 
-[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/approvals/README.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/008-approval-lifecycle/README.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+**Project example** · [P008 · Approval lifecycle](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/008-approval-lifecycle/README.md). Change one tenant binding and check whether the original grant survives. Run `python -m lessons P008` from the portfolio root.
 
 ## Security case studies
 

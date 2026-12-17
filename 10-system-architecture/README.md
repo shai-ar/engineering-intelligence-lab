@@ -16,7 +16,9 @@ python -m lessons.workshop 176
 
 Three replicas spread across three zones survive any single-zone loss. Placing two in one zone creates a failure that breaks quorum.
 
-[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/172-boundaries.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/172-boundaries.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+**Project example** · [P012 · Reliability models](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/012-reliability-models/README.md). Compare majority and unanimous responses under the same latency distribution. Run `python -m lessons P012` from the portfolio root.
 
 ## Related implementations and reading
 

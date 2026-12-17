@@ -16,7 +16,9 @@ python -m lessons.workshop 083
 
 The adapter maps a decimal string and an integer amount to one canonical event. An unsupported version fails before processing.
 
-[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/082-orders.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/082-orders.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+**Project example** · [P002 · Versioned events](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/002-event-contract/README.md). Normalize payments across two event versions before checking replay. Run `python -m lessons P002` from the portfolio root.
 
 ## Related implementations and reading
 

@@ -7,7 +7,7 @@
 
 Explore how software behaves under pressure. The projects below test whether a reservation system can prevent overselling, an order can survive a worker crash, and a release can stay within its reliability budget.
 
-**[Start here](START-HERE.md)** · [Module library](LIBRARY.md) · [Workshop catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Case studies](case-studies/README.md) · [Evidence index](docs/portfolio-evidence.md)
+**[Start here](START-HERE.md)** · [Module library](LIBRARY.md) · [Workshop catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Case studies](case-studies/README.md) · [Evidence index](docs/portfolio-evidence.md)
 
 ## Featured projects
 
@@ -64,8 +64,8 @@ The sequence below is a capability map, not a historical claim about repository 
 |---|---|---|
 | [HELIX · Reliability control plane](08-platform-reliability/helix-control-plane/README.md) | What happens when two clients reserve the last unit? | [Transaction tests](08-platform-reliability/helix-control-plane/tests/test_reservations.py) · [Design decisions](08-platform-reliability/helix-control-plane/docs/decisions.md) |
 | [Order-to-cash system](case-studies/order-to-cash.md) | How does an order reach a reporting view after a broker restart? | [Recovery drill](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/003-distributed-resilience/broker-recovery.md) · [Worker](https://github.com/shai-ar/engineering-portfolio/blob/main/distributed/worker.py) |
-| [Retrieval lab](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/retrieval) | Which relevant documents can a single topic bucket miss? | [Ranking tests](https://github.com/shai-ar/engineering-portfolio/blob/main/tests/test_retrieval_lessons.py) · [Evaluation method](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/retrieval-benchmark.md) |
-| [Approval lifecycle](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/approvals) | Can four concurrent workers consume the same approval? | [Grant store](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/approvals.py) · [Race test](https://github.com/shai-ar/engineering-portfolio/blob/main/tests/test_approval_lessons.py) |
+| [Retrieval lab](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/006-retrieval-ranking) | Which relevant documents can a single topic bucket miss? | [Ranking tests](https://github.com/shai-ar/engineering-portfolio/blob/main/tests/test_retrieval_lessons.py) · [Evaluation method](https://github.com/shai-ar/engineering-portfolio/blob/main/docs/retrieval-benchmark.md) |
+| [Approval lifecycle](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/008-approval-lifecycle) | Can four concurrent workers consume the same approval? | [Grant store](https://github.com/shai-ar/engineering-portfolio/blob/main/lab/approvals.py) · [Race test](https://github.com/shai-ar/engineering-portfolio/blob/main/tests/test_approval_lessons.py) |
 
 ## Try a release decision
 
@@ -84,11 +84,13 @@ A 99.9% availability target allows **43.2 minutes** of downtime over 30 days. Su
 
 ## Twelve modules, one workshop
 
+The [13 project guides](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/README.md#project-guides) use P codes. Modules use M codes. In the Engineering Portfolio checkout, run `python -m lessons P006` for one search example, `python -m lessons.workshop M11` for the retrieval module or `python -m lessons.workshop 007` for a single exercise.
+
 The companion [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio) hosts **150 required exercises and 113 electives**. Each module guide below links to a runnable example, its expected result and the source.
 
 [Software essentials for AI systems](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/README.md#software-essentials-for-ai-systems) adds twelve electives on model contracts, inference reliability and release decisions. Run `python -m lessons.workshop ai-essentials` from the portfolio root for IDs 252–263.
 
-[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
+[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
 
 | Foundations | Building services | Design and evaluation |
 |---|---|---|

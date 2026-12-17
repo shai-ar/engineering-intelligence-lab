@@ -1,5 +1,7 @@
 # Module library
 
+The [13 project guides](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/README.md#project-guides) use P codes. Modules use M codes. In the Engineering Portfolio checkout, run `python -m lessons P006` for one search example, `python -m lessons.workshop M11` for the retrieval module or `python -m lessons.workshop 007` for a single exercise.
+
 Choose a module to see its design question and worked example. From the [Engineering Portfolio](https://github.com/shai-ar/engineering-portfolio) root, run `python -m lessons.workshop modules` to list modules or `python -m lessons.workshop M04` to run Database engineering.
 
 - [M01 · Computational foundations](01-computational-foundations/README.md)
@@ -21,7 +23,7 @@ Choose a module to see its design question and worked example. From the [Enginee
 
 [Software essentials for AI systems](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/README.md#software-essentials-for-ai-systems) adds twelve electives on model contracts, inference reliability and release decisions. Run `python -m lessons.workshop ai-essentials` from the portfolio root for IDs 252–263.
 
-[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
+[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
 
 ## Independent lesson: concurrent transactions
 

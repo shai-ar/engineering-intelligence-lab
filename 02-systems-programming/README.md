@@ -16,7 +16,9 @@ python -m lessons.workshop 058
 
 A two-byte length prefix declares a three-byte payload. The parser retains an incomplete frame and returns the extra byte after decoding a complete one.
 
-[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/057-encoding.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/057-encoding.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+**Project example** · [P001 · Concurrent transactions](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/001-concurrent-transactions/README.md). Compare independent writers using a shared transaction key. Run `python -m lessons P001` from the portfolio root.
 
 ## Related implementations and reading
 

@@ -16,7 +16,9 @@ python -m lessons.workshop 119
 
 The latest timestamp sets a moving cutoff. With three ticks of tolerance, timestamps 4 and 8 arrive too late. An event on the boundary still qualifies.
 
-[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/117-pipelines.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/117-pipelines.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+**Project example** · [P005 · Retrieval primitives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/005-retrieval-primitives/README.md). Preserve a phrase that crosses a document boundary. Run `python -m lessons P005` from the portfolio root.
 
 ## Related implementations and reading
 

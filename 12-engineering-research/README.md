@@ -16,7 +16,9 @@ python -m lessons.workshop 132
 
 A missed positive costs five times as much as an unnecessary review. Lowering the threshold from 0.7 to 0.5 reduces the fixture cost from five to one.
 
-[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/132-evaluation.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+[Read the exercise](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/132-evaluation.md) · [Browse the full catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) · [Check the assignments](../docs/portfolio-evidence.md)
+
+**Project example** · [P007 · Retrieval evaluation](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/007-retrieval-evaluation/README.md). Vary a display cutoff and compare the sensitivity of three metrics. Run `python -m lessons P007` from the portfolio root.
 
 ## Related implementations and reading
 

@@ -1,6 +1,6 @@
 # Engineering portfolio evidence index
 
-The [current workshop catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/workshop) contains 150 required exercises and 113 electives.
+The [current workshop catalog](https://github.com/shai-ar/engineering-portfolio/tree/main/lessons/013-engineering-workshop) contains 150 required exercises and 113 electives.
 The [assignment file][manifest] gives each required exercise one primary module.
 The first 150 IDs remain available. New exercises 151–181 address gaps in software
 design, integration, distributed systems, security and architecture. Independent
@@ -27,7 +27,7 @@ remain available through the full catalog. They do not count toward another quot
 
 [Software essentials for AI systems](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/README.md#software-essentials-for-ai-systems) adds twelve electives on model contracts, inference reliability and release decisions. Run `python -m lessons.workshop ai-essentials` from the portfolio root for IDs 252–263.
 
-[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
+[Fundamentals electives](https://github.com/shai-ar/engineering-portfolio/blob/main/lessons/013-engineering-workshop/README.md#fundamentals) cover IDs 182–251 in 14 groups of five. Run `python -m lessons.workshop fundamentals` from the Engineering Portfolio root. These 70 exercises extend the catalog without changing the 150 required assignments.
 
 ## Review boundaries
 
