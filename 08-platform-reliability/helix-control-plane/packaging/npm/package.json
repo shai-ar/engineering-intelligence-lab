@@ -1,0 +1,15 @@
+{
+  "name": "@shai-ar/helix",
+  "version": "1.0.0",
+  "description": "HELIX — Enterprise Reliability Intelligence & Control Plane. Reference CLI requiring Python 3.11+.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shai-ar/engineering-intelligence-lab.git",
+    "directory": "08-platform-reliability/helix-control-plane"
+  },
+  "publishConfig": {"registry": "https://npm.pkg.github.com"},
+  "bin": {"helix": "bin/helix.cjs"},
+  "engines": {"node": ">=20"},
+  "files": ["bin/helix.cjs", "helix.pyz", "NOTICE.md", "THIRD_PARTY.md"]
+}

@@ -21,7 +21,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: helix
-          image: helix-reliability:local
+          image: helix-reliability:1.0.0
           imagePullPolicy: Never
           ports: [{containerPort: 8080}]
           env:

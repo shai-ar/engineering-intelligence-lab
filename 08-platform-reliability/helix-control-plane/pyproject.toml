@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "helix-reliability"
+version = "1.0.0"
+description = "HELIX — Enterprise Reliability Intelligence & Control Plane"
+requires-python = ">=3.11"
+license = "LicenseRef-Proprietary"
+license-files = ["NOTICE.md", "THIRD_PARTY.md"]
+
+[project.scripts]
+helix = "helix.cli:main"
+
+[tool.setuptools]
+packages = ["helix"]

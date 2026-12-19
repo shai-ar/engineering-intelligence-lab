@@ -3,3 +3,5 @@
 !helix/
 !helix/*.py
 helix/__pycache__/
+!NOTICE.md
+!THIRD_PARTY.md

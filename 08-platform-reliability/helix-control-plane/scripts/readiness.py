@@ -46,7 +46,10 @@ def inventory(root):
         raise ValueError
     components = []
     for image in sorted(images):
-        name, _, tag = image.partition(":")
+        reference, _, digest = image.partition("@")
+        if digest and not re.fullmatch("sha256:[0-9a-f]{64}", digest):
+            raise ValueError
+        name, _, tag = reference.partition(":")
         if name not in LICENSES or not re.fullmatch(r"[a-zA-Z0-9._-]{1,128}", tag):
             raise ValueError
         components.append({"type": "container", "name": name, "version": tag,

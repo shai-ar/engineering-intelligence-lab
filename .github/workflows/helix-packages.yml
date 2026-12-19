@@ -1,0 +1,91 @@
+name: HELIX reference packages
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/helix-packages.yml'
+      - '08-platform-reliability/helix-control-plane/**'
+  push:
+    branches: [main]
+    paths:
+      - '08-platform-reliability/helix-control-plane/packaging/npm/package.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: helix-packages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: 08-platform-reliability/helix-control-plane
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check source, dependencies and lab recovery
+        run: |
+          python3 -B -m scripts.readiness --check
+          docker compose config -q
+          kubectl kustomize deploy/secure > "$RUNNER_TEMP/secure.yaml"
+      - name: Verify the npm file list and exercise both runtimes
+        run: |
+          python3 -B -m scripts.npm_package "$RUNNER_TEMP/packages"
+          docker build --network=none -t helix-check:1.0.0 .
+          docker run --rm --network none --read-only --cap-drop ALL helix-check:1.0.0 python -B -m helix --version
+          cd "$RUNNER_TEMP/packages"
+          npm install --offline --ignore-scripts --no-fund --no-audit ./shai-ar-helix-1.0.0.tgz
+          ./node_modules/.bin/helix --version
+  publish:
+    needs: verify
+    if: github.repository == 'shai-ar/engineering-intelligence-lab' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      packages: write
+    defaults:
+      run:
+        working-directory: 08-platform-reliability/helix-control-plane
+    env:
+      IMAGE: ghcr.io/shai-ar/helix:1.0.0
+      REGISTRY: https://npm.pkg.github.com
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build reference packages from the reviewed commit
+        run: |
+          python3 -I scripts/audit.py
+          python3 -B -m scripts.npm_package "$RUNNER_TEMP/packages"
+          docker build --network=none --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$IMAGE" .
+          docker run --rm --network none --read-only --cap-drop ALL "$IMAGE" python -B -m helix --version
+      - name: Publish versioned packages and verify registry metadata
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export DOCKER_CONFIG="$RUNNER_TEMP/helix-docker"
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/helix.npmrc"
+          mkdir "$DOCKER_CONFIG"
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          printf '%s\n' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
+          printf '%s' "$NODE_AUTH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          cd "$RUNNER_TEMP/packages"
+          if docker manifest inspect "$IMAGE" > /dev/null 2> "$RUNNER_TEMP/manifest-error"; then
+            docker pull "$IMAGE"
+            test "$(docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$IMAGE")" = "$GITHUB_SHA"
+          else
+            grep -Eqi 'manifest unknown|not found|no such manifest|name unknown' "$RUNNER_TEMP/manifest-error" || { cat "$RUNNER_TEMP/manifest-error"; exit 1; }
+            docker push "$IMAGE"
+          fi
+          spec='@shai-ar/helix@1.0.0'
+          if ! npm view "$spec" version --registry="$REGISTRY" > /dev/null 2> "$RUNNER_TEMP/npm-error"; then
+            grep -q E404 "$RUNNER_TEMP/npm-error" || exit 1
+            npm publish ./shai-ar-helix-1.0.0.tgz --ignore-scripts --registry="$REGISTRY"
+          fi
+          docker manifest inspect "$IMAGE" > /dev/null
+          test "$(npm view "$spec" dist.integrity --registry="$REGISTRY")" = "sha512-$(openssl dgst -sha512 -binary shai-ar-helix-1.0.0.tgz | openssl base64 -A)"

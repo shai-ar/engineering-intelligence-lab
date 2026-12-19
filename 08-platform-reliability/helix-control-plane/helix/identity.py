@@ -86,6 +86,8 @@ def configure(host, env):
     if (not all(env.get(name) for name in TLS_SETTINGS)
             or env.get("HELIX_ISOLATED_LAB") == "1" or env.get("HELIX_TEST_MODE") == "1"):
         raise ValueError("incomplete or conflicting TLS configuration")
+    if os.name != "posix":
+        raise ValueError("secure listener requires POSIX storage permissions")
     root = Path(env["HELIX_TENANT_DIR"])
     info = root.stat()
     if (not root.is_absolute() or not root.is_dir() or root.is_symlink()

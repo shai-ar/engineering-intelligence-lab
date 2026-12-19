@@ -1,0 +1,134 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: helix-runtime
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: helix-secure
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: helix-secure
+    spec:
+      serviceAccountName: helix-runtime
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: private-directory
+          image: helix-reliability:1.0.0
+          imagePullPolicy: Never
+          command:
+            - python
+            - -I
+            - -B
+            - -c
+            - |
+              import os
+              path = "/data/tenants"
+              os.makedirs(path, mode=0o700, exist_ok=True)
+              fd = os.open(path, os.O_DIRECTORY | os.O_NOFOLLOW)
+              if os.fstat(fd).st_uid != os.geteuid():
+                  raise SystemExit("storage owner mismatch")
+              os.fchmod(fd, 0o700)
+              os.close(fd)
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 25m, memory: 32Mi, ephemeral-storage: 8Mi}
+            limits: {cpu: 200m, memory: 64Mi, ephemeral-storage: 32Mi}
+          volumeMounts:
+            - {name: storage, mountPath: /data}
+      containers:
+        - name: helix
+          image: helix-reliability:1.0.0
+          imagePullPolicy: Never
+          ports:
+            - {name: https, containerPort: 8080, protocol: TCP}
+          env:
+            - {name: HELIX_HOST, value: "0.0.0.0"}
+            - {name: HELIX_PORT, value: "8080"}
+            - {name: HELIX_TLS_CERT, value: /run/identity/tls.crt}
+            - {name: HELIX_TLS_KEY, value: /run/identity/tls.key}
+            - {name: HELIX_CLIENT_CA, value: /run/identity/clients.pem}
+            - {name: HELIX_IDENTITIES, value: /run/identity/policy.json}
+            - {name: HELIX_TENANT_DIR, value: /data/tenants}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 150m, memory: 128Mi, ephemeral-storage: 16Mi}
+            limits: {cpu: "1", memory: 512Mi, ephemeral-storage: 128Mi}
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -I
+                - -B
+                - -c
+                - |
+                  import http.client, socket, ssl
+                  ctx = ssl.create_default_context(cafile="/run/probe/server.pem")
+                  ctx.minimum_version = ssl.TLSVersion.TLSv1_3
+                  ctx.load_cert_chain("/run/probe/tls.crt", "/run/probe/tls.key", password=b"")
+                  with socket.create_connection(("127.0.0.1", 8080), timeout=2) as raw:
+                      with ctx.wrap_socket(raw, server_hostname="helix.helix-secure.svc") as conn:
+                          conn.sendall(b"GET /readyz HTTP/1.0\r\nHost: helix.helix-secure.svc\r\n\r\n")
+                          with http.client.HTTPResponse(conn) as response:
+                              response.begin()
+                              raise SystemExit(0 if response.status == 200 else 1)
+            timeoutSeconds: 4
+            periodSeconds: 10
+            failureThreshold: 3
+          volumeMounts:
+            - {name: storage, mountPath: /data}
+            - {name: identity, mountPath: /run/identity, readOnly: true}
+            - {name: probe, mountPath: /run/probe, readOnly: true}
+      volumes:
+        - name: storage
+          persistentVolumeClaim:
+            claimName: helix-storage
+        - name: identity
+          projected:
+            defaultMode: 288
+            sources:
+              - secret:
+                  name: helix-identity
+                  items:
+                    - {key: tls.crt, path: tls.crt}
+                    - {key: tls.key, path: tls.key}
+                    - {key: clients.pem, path: clients.pem}
+                    - {key: policy.json, path: policy.json}
+        - name: probe
+          projected:
+            defaultMode: 288
+            sources:
+              - secret:
+                  name: helix-probe
+                  items:
+                    - {key: tls.crt, path: tls.crt}
+                    - {key: tls.key, path: tls.key}
+                    - {key: server.pem, path: server.pem}
