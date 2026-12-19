@@ -13,7 +13,7 @@ Explore how software behaves under pressure. The projects below test whether a r
 
 ## Engineering program boards
 
-Five public GitHub Projects organize research, implementation and verified engineering evidence. The account owner has confirmed the initial twelve roadmap issues were added to the boards; membership has not been independently inspected.
+Five public GitHub Projects organize research, implementation and verified engineering evidence.
 
 | Engineering program | Public board | Research and source |
 |---|---|---|
