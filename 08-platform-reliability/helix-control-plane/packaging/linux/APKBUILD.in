@@ -1,0 +1,26 @@
+# Copyright © 2026 Shailesh Arora. All rights reserved.
+pkgname=helix-reliability
+pkgver=1.0.0
+pkgrel=0
+pkgdesc="HELIX — Enterprise Reliability Intelligence & Control Plane"
+url="https://github.com/shai-ar"
+arch="noarch"
+license="LicenseRef-Proprietary"
+depends="python3>=3.11"
+makedepends="python3>=3.11"
+source="helix.pyz helix NOTICE.md THIRD_PARTY.md"
+builddir="$srcdir"
+
+check() {
+    python3 -I -m zipfile -t helix.pyz
+    sh -n helix
+}
+
+package() {
+    install -Dm0644 helix.pyz "$pkgdir/usr/lib/helix/helix.pyz"
+    install -Dm0755 helix "$pkgdir/usr/bin/helix-reliability"
+    install -Dm0644 NOTICE.md "$pkgdir/usr/share/licenses/helix/NOTICE.md"
+    install -Dm0644 THIRD_PARTY.md "$pkgdir/usr/share/licenses/helix/THIRD_PARTY.md"
+}
+
+sha512sums="@CHECKSUMS@"

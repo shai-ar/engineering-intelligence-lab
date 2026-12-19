@@ -1,0 +1,5 @@
+#!/bin/sh
+# Copyright © 2026 Shailesh Arora. All rights reserved.
+set -eu
+umask 077
+exec /usr/bin/python3 -I /usr/lib/helix/helix.pyz "$@"

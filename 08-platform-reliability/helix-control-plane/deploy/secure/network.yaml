@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: helix-secure
+  ports:
+    - name: https
+      port: 443
+      targetPort: https
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: helix-isolation
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: helix-secure
+  policyTypes: [Ingress, Egress]
+  egress: []
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              helix-client: "true"
+      ports:
+        - protocol: TCP
+          port: 8080

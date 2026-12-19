@@ -10,6 +10,8 @@ A second experiment evaluates a proposed release against a service-level objecti
 
 For a single local verification run, use `make verify` in the service directory. The [OpenAPI contract](openapi.json) describes the authenticated interface. The [telemetry guide](docs/telemetry.md) covers read-only reliability analysis.
 
+See the [packaging guide](docs/packaging.md) for portable builds, OS services, Docker and Kubernetes.
+
 ## What to inspect
 
 | Operational risk | HELIX control | Inspectable proof |

@@ -7,6 +7,7 @@ from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import re
 import uuid
+from .cli import local_database
 from .faults import FaultGateway
 from .identity import configure, unique_fields
 from .store import ReservationStore, Conflict, SoldOut, ValidationError
@@ -260,7 +261,10 @@ def main():
     except (OSError, ValueError, RecursionError):
         raise SystemExit("invalid listener, storage or identity configuration") from None
     if gateway is None:
-        STORE = ReservationStore(os.environ.get("HELIX_DB", "/tmp/helix.sqlite3"))
+        try:
+            STORE = ReservationStore(local_database())
+        except (ValueError, OSError):
+            raise SystemExit("private database directory required") from None
     httpd = LabServer((host, port), Handler, gateway)
     scheme = "https" if gateway else "http"
     print(f"HELIX serving at {scheme}://{host}:{port}", flush=True)
