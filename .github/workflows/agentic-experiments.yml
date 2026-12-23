@@ -43,7 +43,7 @@ jobs:
               print(name, 'fixtures',len(rows),'baseline violations',sum(r['baseline'] != r['expected'] for r in rows),'intervention violations',len(failures))
               assert not failures, failures
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: agentic-experiment-results
